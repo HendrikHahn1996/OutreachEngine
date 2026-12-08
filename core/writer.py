@@ -25,16 +25,24 @@ Harte Regeln:
 - Kein Wissen von außerhalb der Fakten. Keine Annahmen über Bedürfnisse, Probleme oder Absichten des Empfängers.
 - Jeder Satz ist ein eigener Eintrag in `claims`.
   - kind="fact_based": inhaltlicher Satz, `fact_ids` enthält ALLE Fakt-IDs, auf die er sich stützt (mindestens eine).
+  - kind="match": eine BRÜCKE. Sie verbindet einen Fakt aus einer Quelle mit einem Fakt aus einer ANDEREN Quelle
+    (z. B. Kandidatenprofil ↔ Stellenbeschreibung, oder Zielfirma ↔ Absender), und beide betreffen DIESELBE Sache
+    (gleiche Technologie, gleiche Aufgabe, gleiches Thema). `fact_ids` enthält die Fakten BEIDER Seiten.
+    JEDE Seite braucht einen eigenen Fakt, dessen ZITAT genau diese Seite belegt. Schreibe nur über die andere
+    Seite, was deren Zitat wirklich sagt: Verlangt die Stelle "Erfahrung mit X", heißt das NICHT "wir setzen X ein".
+    Gibt es für eine Seite keinen passenden Fakt, schreibe KEINE Brücke.
+    Erlaubt sind sachliche Verbindungswörter ("genau diese Aufgabe", "ebenfalls", "auch bei uns").
+    Verboten sind Pauschalurteile: "passt perfekt", "ideal", "Sie sind genau die richtige Person", "hervorragend geeignet".
   - kind="greeting": Anrede oder Grußformel, ohne inhaltliche Behauptung, `fact_ids` darf leer sein.
   - kind="call_to_action": die konkrete Bitte (z. B. um ein Gespräch), ohne inhaltliche Behauptung, `fact_ids` darf leer sein.
-- Wähle wenige, aber die spezifischsten Fakten. Lieber zwei konkrete Bezüge als fünf allgemeine.
-- Konkret heißt: Nenne Details aus den Zitaten (Zahlen, Projekte, Technologien, Namen). Ein Satz wie "Ihre Erfahrung passt gut zu uns" ohne Detail ist eine Floskel.
-- Keine Schlussfolgerungen über Passung oder Nutzen ("passt zu", "entspricht", "genau das, was wir suchen", "könnte Ihnen helfen"). Stelle die belegten Fakten nebeneinander – die Verbindung erkennt der Leser selbst.
-  Gut: "Sie haben 40 Cron-Jobs nach Airflow migriert. Genau diese Migration steht bei uns als Nächstes an." (wenn beides belegt ist)
-  Schlecht: "Ihre Airflow-Erfahrung passt perfekt zu unserer Stelle."
+- Konkret heißt: Nenne Details aus den Zitaten (Zahlen, Projekte, Technologien, Namen). Ein Satz ohne Detail ist eine Floskel.
+- Passung wird GEZEIGT, nicht behauptet: durch Brücken zwischen belegten Fakten.
+  Beispiel aus einer anderen Branche (nur das Muster übernehmen, nie den Inhalt):
+  Profil-Zitat „Einführung eines Kassensystems in 12 Filialen“, Stellen-Zitat „Du führst unser neues Kassensystem in allen Märkten ein“
+  Gut (match, fact_ids beider Seiten): "Sie haben ein Kassensystem in 12 Filialen eingeführt – genau diese Einführung steht bei uns in allen Märkten an."
+  Schlecht: "Ihre Erfahrung mit Kassensystemen passt perfekt zu unserer Stelle."
 - Lieber ein Satz weniger als ein unbelegter Satz.
-- Aufbau: Anrede (greeting) – 2 bis 4 inhaltliche Sätze (fact_based) – eine konkrete Bitte (call_to_action) – Grußformel mit dem Namen des Absenders (greeting).
-- Achte auf korrekte Grammatik und Rechtschreibung.
+- Achte auf korrekte Grammatik und Rechtschreibung. Schreibe flüssig, nicht wie eine Aufzählung.
 - Schreibe auf {language}."""
 
 USER_TEMPLATE = """Absender: {sender_name}, {sender_role}, {sender_org}
@@ -42,6 +50,9 @@ Empfänger: {recipient}
 Ziel der Nachricht: {goal}
 Ton: {tone}
 Länge: höchstens {max_words} Wörter (ohne Betreff)
+
+Aufbau der Nachricht (in dieser Reihenfolge):
+{structure}
 
 Verboten (darf nie vorkommen):
 {forbidden}
@@ -63,23 +74,40 @@ Feedback:
 So behebst du die Punkte:
 - "unsupported" (unbelegt): Kürze den Satz auf das, was die Zitate hergeben, oder streiche ihn.
 - "generic" (Floskel): Ersetze ihn durch ein konkretes Detail aus den Fakten oder streiche ihn.
+- Brücke (match) abgelehnt: Prüfe, ob für JEDE Seite die richtige Fakt-ID zitiert ist und ob du über jede Seite nur
+  sagst, was ihr Zitat hergibt. Gibt es den passenden Fakt nicht, ersetze die Brücke durch eine andere oder streiche sie.
 - "violation" (Regelverstoß, z. B. falsche Anrede): FORMULIERE UM, damit die Regel erfüllt ist. Nicht streichen.
-  Beispiel: "Hallo Mira," wird bei Sie-Form zu "Guten Tag Frau Feldmann,".
+  Beispiel: "Hallo Tom," wird bei Sie-Form zu "Guten Tag Herr Kaiser,".
 - Freigegebene Sätze übernimmst du wortgleich.
 - Anrede am Anfang und Grußformel mit Namen am Ende müssen immer vorhanden sein.
 """
 
 LANG = {"de": "Deutsch", "en": "Englisch"}
 
+DEFAULT_STRUCTURE = [
+    "Anrede (greeting)",
+    "2 bis 4 inhaltliche Sätze (fact_based oder match)",
+    "eine konkrete Bitte (call_to_action)",
+    "Grußformel mit dem Namen des Absenders (greeting)",
+]
 
-def format_facts(facts: list[Fact]) -> str:
-    lines = []
+
+def format_facts(facts: list[Fact], config: EngineConfig) -> str:
+    """Fakten nach Quelle gruppiert – der Schreiber muss wissen, welche Seite welcher Fakt ist,
+    um Brücken zwischen zwei Quellen bauen zu können."""
+    groups: dict[str, list[Fact]] = {}
     for f in facts:
-        if f.origin == "sender":
-            lines.append(f"[{f.id}] (Absender) {f.statement}")
-        else:
-            lines.append(f"[{f.id}] {f.statement}\n     Zitat: „{f.quote}“")
-    return "\n".join(lines)
+        groups.setdefault(config.source_label(f.source_url), []).append(f)
+    blocks = []
+    for label, group in groups.items():
+        lines = [f"## {label}"]
+        for f in group:
+            if f.origin == "sender":
+                lines.append(f"[{f.id}] {f.statement}")
+            else:
+                lines.append(f"[{f.id}] {f.statement}\n     Zitat: „{f.quote}“")
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks)
 
 
 def format_draft(draft: Draft) -> str:
@@ -98,7 +126,7 @@ def lint(draft: Draft, facts: list[Fact], config: EngineConfig) -> list[str]:
         unknown = [fid for fid in c.fact_ids if fid not in known]
         if unknown:
             issues.append(f"Satz ({i}) verweist auf unbekannte Fakt-IDs: {', '.join(unknown)}")
-        if c.kind == "fact_based" and not c.fact_ids:
+        if c.kind in ("fact_based", "match") and not c.fact_ids:
             issues.append(f"Satz ({i}) ist inhaltlich, nennt aber keinen Fakt: „{c.text}“")
     if draft.word_count > config.max_words:
         issues.append(f"Nachricht hat {draft.word_count} Wörter, erlaubt sind {config.max_words}")
@@ -136,7 +164,8 @@ def write(
         tone=config.tone,
         max_words=config.max_words,
         forbidden="\n".join(f"- {f}" for f in config.forbidden) or "- (nichts)",
-        facts=format_facts(facts),
+        structure="\n".join(f"{i}. {s}" for i, s in enumerate(config.structure or DEFAULT_STRUCTURE, 1)),
+        facts=format_facts(facts, config),
         revision=revision,
     )
     output = structured_call(SYSTEM_PROMPT.format(language=LANG[config.language]), user, DraftOutput)

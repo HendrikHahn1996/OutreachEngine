@@ -17,9 +17,10 @@
 ### 2. Recruiting: der Normalfall (2 min)
 
 - Seitenleiste: *Recruiting*, dann **⭐ Demo · belegte Direktansprache**, dann *Lauf laden*.
-- **Links die Nachricht zeigen.** Sie enthält konkrete Details aus dem Profil, keine Floskeln.
-- **Rechts einen Satz aufklappen** („Sie haben eine Kafka-basierte Streaming-Pipeline aufgebaut …“). Dort steht das Urteil, die Begründung, das Zitat und die Quelle.
-- **Reiter „Verlauf“:** Entwurf 1 hatte „Hallo Mira“ bei Sie-Form und „genau die Fähigkeiten, die wir suchen“. Beides hat der Prüf-Agent abgelehnt, der Schreib-Agent hat es korrigiert.
+- **Links die Nachricht zeigen.** Sie folgt der Gliederung aus der YAML-Datei: Unternehmen, Team, Aufgabe, Passung, Rahmen. Alles mit konkreten Zahlen, keine Floskeln.
+- **Rechts die Brücke aufklappen** („Sie haben … 40 Cron-Jobs nach Apache Airflow migriert – genau diese Migration steht auch bei uns an.“). Dort stehen zwei Zitate aus zwei Quellen, Profil und Stelle.
+  > „Passung zeige ich, statt sie zu behaupten. ‚Passt perfekt‘ kann man nicht prüfen. Eine Brücke zwischen zwei Zitaten schon.“
+- **Reiter „Verlauf“:** In Entwurf 1 hat der Schreib-Agent eine Kafka-Brücke mit „nutzen wir auch“ geschrieben, aber nur Profil-Fakten zitiert. Die **Prüfung im Code** hat sie ohne KI abgelehnt („Brücke ohne zweite Seite“).
 
 ### 3. Sales: Überarbeitung und Sicherheitsnetz (2 min)
 
@@ -64,8 +65,10 @@ forbidden: ["Honorarzusagen", "Annahmen über Verfügbarkeit"]
 
 ### 5. Wie ich die Qualität gemessen habe (1 min)
 
-- `tests/eval_checker.py`: 19 Sätze mit bekanntem Soll-Ergebnis, die Fehlerfälle stammen aus echten Entwürfen. Ergebnis 17/19, und **kein einziger Fehler wurde durchgelassen**.
-- In [DEVLOG.md](DEVLOG.md) ist jede Prompt-Änderung gemessen. Einmal wurde es schlechter, und ich habe dabei einen Fehler in meinem eigenen Testfall gefunden („FreshCart“ stand nicht im Zitat, der Prüfer hatte recht).
+- `tests/eval_checker.py`: 29 Sätze mit bekanntem Soll-Ergebnis, die Fehlerfälle stammen aus echten Entwürfen. Ergebnis 25–26/29.
+- **Datenleck selbst gefunden:** Meine Prompt-Beispiele stammten aus dem Demo-Fall, und dieselben Sätze standen im Test. Der Schreiber hat ein Beispiel sogar wörtlich kopiert. Jetzt kommen die Beispiele aus einer anderen Branche, und der Test misst ehrlich.
+- **Grenze des Modells offen benannt:** Eine Brücke mit „bei FreshCart“ rutscht durch, obwohl die Firma nicht im Zitat steht. Was das kleine Modell nicht zuverlässig kann, wandert in den Code: Zitate, Zahlen, zwei Quellen pro Brücke.
+- In [DEVLOG.md](DEVLOG.md) ist jede Prompt-Änderung gemessen, auch die, die es schlechter gemacht haben.
 
 ## Kernaussagen
 

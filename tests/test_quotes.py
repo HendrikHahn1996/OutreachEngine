@@ -45,6 +45,16 @@ def test_changed_number_rejected():
     assert not quote_in_text("Unser Data-Team besteht aktuell aus sechs Personen", TEXT)
 
 
+def test_heading_as_label_tolerated():
+    text = "## Skills\nPython, SQL, Apache Kafka"
+    assert quote_in_text("Skills: Python, SQL, Apache Kafka", text)
+
+
+def test_omitted_word_rejected():
+    text = "Data Engineer bei FreshCart Online GmbH (fiktiv), Bremen, seit 2021"
+    assert not quote_in_text("Data Engineer bei FreshCart Online GmbH, Bremen, seit 2021", text)
+
+
 def test_too_short_rejected():
     assert not quote_in_text("Data", TEXT)
 

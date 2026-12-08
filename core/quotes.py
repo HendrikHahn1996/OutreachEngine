@@ -5,7 +5,8 @@ Erfundene oder "geglättete" Zitate fallen hier heraus, egal welches Modell sie 
 
 Toleriert werden nur rein typografische Unterschiede:
 Groß-/Kleinschreibung, Leerzeichen/Zeilenumbrüche, Anführungszeichen- und Strichvarianten,
-Markdown-Zeichen sowie Auslassungen mit "..." (jeder Teil muss in Reihenfolge vorkommen).
+Markdown-Zeichen, Doppelpunkt/Semikolon sowie Auslassungen mit "..." (jeder Teil muss in
+Reihenfolge vorkommen).
 """
 
 from __future__ import annotations
@@ -15,7 +16,8 @@ import unicodedata
 
 _QUOTES = str.maketrans({"„": '"', "“": '"', "”": '"', "«": '"', "»": '"', "‚": "'", "‘": "'", "’": "'"})
 _DASHES = re.compile(r"[‐‑‒–—−]")
-_MARKDOWN = re.compile(r"[*_#`>|]")
+# Markdown-Zeichen sowie Doppelpunkt/Semikolon (Überschrift "## Skills" wird im Zitat oft zu "Skills:")
+_MARKDOWN = re.compile(r"[*_#`>|:;]")
 _SPACE = re.compile(r"\s+")
 _ELLIPSIS = re.compile(r"\s*(?:\.\.\.|…|\[\.\.\.\])\s*")
 

@@ -68,7 +68,7 @@ class Fact(BaseModel):
 # Schreib-Agent
 # ---------------------------------------------------------------------------
 
-ClaimKind = Literal["fact_based", "greeting", "call_to_action"]
+ClaimKind = Literal["fact_based", "match", "greeting", "call_to_action"]
 
 
 class Claim(BaseModel):
@@ -76,7 +76,9 @@ class Claim(BaseModel):
 
     text: str
     kind: ClaimKind = Field(
-        description="'fact_based' braucht mindestens eine Fakt-ID; Gruß und Call-to-Action dürfen ohne auskommen"
+        description="'fact_based' braucht mindestens eine Fakt-ID; "
+        "'match' (Brücke) verbindet Fakten aus mindestens zwei verschiedenen Quellen, die dieselbe Sache betreffen; "
+        "Gruß und Call-to-Action dürfen ohne Fakt-ID auskommen"
     )
     fact_ids: list[str]
 

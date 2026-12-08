@@ -25,11 +25,11 @@ flowchart LR
 | Stufe | Wer | Was |
 |---|---|---|
 | Quellen | Code | Website: Startseite und bis zu 3 relevante Unterseiten (über uns, Presse, Karriere …), Rechtstexte ausgeschlossen. Text: wird direkt zur Quelle. |
-| Recherche | KI | Extrahiert Fakten, jeweils mit **zeichengenau kopiertem Zitat** und Quellen-ID. |
+| Recherche | KI | Extrahiert Fakten **je Quelle**, jeweils mit **zeichengenau kopiertem Zitat**. |
 | Zitat-Prüfung | **Code** | Steht das Zitat wirklich im Quelltext? Toleriert nur Typografie (Leerzeichen, Anführungszeichen, Groß/klein). Sonst wird der Fakt verworfen. |
-| Schreiben | KI | Formuliert nur aus belegten Fakten. Maßgeblich ist das Zitat, nicht die Zusammenfassung. Jeder Satz nennt seine Fakt-IDs. |
-| Formale Prüfung | **Code** | Gibt es die Fakt-IDs? Hat jeder inhaltliche Satz einen Beleg? Stimmen Wortlimit, Anrede und Grußformel? |
-| Prüfung | KI | Ein Aufruf **pro Satz**, erst Begründung, dann Urteil: belegt / unbelegt / Floskel / Regelverstoß. |
+| Schreiben | KI | Formuliert nach der Gliederung aus der Konfiguration, nur aus belegten Fakten. Jeder Satz nennt seine Fakt-IDs. Passung wird über **Brücken** gezeigt: ein Satz, der zwei Quellen verbindet, etwa eine Erfahrung aus dem Profil mit einer Aufgabe aus der Stelle. |
+| Formale Prüfung | **Code** | Gibt es die Fakt-IDs? Hat jeder inhaltliche Satz einen Beleg? Zitiert jede Brücke zwei verschiedene Quellen? Steht **jede Zahl** in den Belegen? Stimmen Wortlimit, Anrede und Grußformel? |
+| Prüfung | KI | Ein Aufruf **pro Satz**, erst Begründung, dann Urteil: belegt / unbelegt / Floskel / Regelverstoß. Eigene, enge Prüfaufträge für Brücken sowie für Anrede und Gruß. |
 | Überarbeitung | KI | Abgelehnte Sätze gehen mit Begründung zurück an den Schreib-Agenten. Freigegebene Sätze bleiben freigegeben. |
 | Sicherheitsnetz | **Code** | Was nach der letzten Runde noch abgelehnt ist, wird entfernt. |
 
@@ -71,13 +71,14 @@ In der Seitenleiste unter **Gespeicherte Läufe** liegen drei Demo-Läufe (⭐).
 .venv/bin/python scripts/run_pipeline.py recruiting --example
 .venv/bin/python scripts/run_pipeline.py sales --url https://www.sipgate.de
 .venv/bin/python tests/test_quotes.py        # Zitat-Prüfung, ohne KI
-.venv/bin/python tests/eval_checker.py       # Prüf-Agent gegen 19 eingebaute Fehler
+.venv/bin/python tests/test_code_checks.py   # Zahlen- und Brücken-Prüfung, ohne KI
+.venv/bin/python tests/eval_checker.py       # Prüf-Agent gegen 29 Sätze mit bekanntem Soll-Ergebnis
 ```
 
 ## Ergebnisse (lokal, qwen2.5:14b)
 
-- **Prüf-Agent gegen eingebaute Fehler:** 17/19 korrekt. In vier Messreihen wurde **kein fehlerhafter Satz durchgelassen**; die Fehlurteile waren immer zu streng.
-- **Recruiting:** belegte Ansprache mit konkreten Details aus dem Profil, nach zwei Überarbeitungen.
+- **Prüf-Agent gegen 29 Testsätze:** 25–26 korrekt. Die Prompt-Beispiele stammen bewusst aus einer anderen Branche, damit der Test nicht schönt. Die meisten Fehlurteile sind zu streng. Ein Fehler rutscht durch: ein Firmenname in einer Brücke, der nicht im Zitat steht.
+- **Recruiting:** Die Nachricht stellt Unternehmen, Team, Aufgabe und Rahmenbedingungen vor und zeigt die Passung über eine belegte Brücke („40 Cron-Jobs nach Airflow migriert, genau diese Migration steht bei uns an“). Vollständig freigegeben nach einer Überarbeitung.
 - **Sales:** Die Überarbeitung entfernt Zuspitzungen wie „genau die richtigen Bewerber“. Bei manchen Websites ist das kleine Modell als Prüfer zu streng, und das Sicherheitsnetz lässt nur Anrede und Bitte übrig. Die Oberfläche meldet das offen.
 - Ein Lauf dauert lokal etwa 3–4 Minuten.
 

@@ -32,8 +32,16 @@ fact_focus:
   - "Aktuelle News, Launches, Expansion"
   - "Wachstum: Standorte, offene Stellen, Teamgröße"
   - "Genannte Technologien oder Partner"
-min_facts: 3
-max_facts: 12
+# je abgerufener Seite
+min_facts: 2
+max_facts: 6
+
+structure:
+  - "Anrede und kurze Vorstellung des Absenders (greeting)"
+  - "Bezug zur Zielfirma: ein bis zwei konkrete Fakten von ihrer Website (fact_based)"
+  - "Eine Brücke (match): ein Fakt der Zielfirma und das dazu passende Angebot des Absenders"
+  - "Bitte um ein Kennenlerngespräch (call_to_action)"
+  - "Grußformel mit dem Namen des Absenders (greeting)"
 
 forbidden:
   - "Preisangaben oder Rabatte"

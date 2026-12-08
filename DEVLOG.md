@@ -12,6 +12,7 @@ Gesamtplan: Recherche-Agent → Schreib-Agent → Prüf-Agent, ein Kern, Use Cas
 | 4 | Prüf-Agent und Überarbeitungsschleife | ✅ fertig (Qualität durch Modellgröße begrenzt) |
 | 5 | Streamlit-Oberfläche | ✅ fertig |
 | 6 | Demo-Fälle, README, Zwischenspeicher | ✅ fertig |
+| 7 | Überzeugendere Nachricht: Brücken, Gliederung, Recherche pro Quelle, Zahlen-Prüfung | ✅ fertig |
 
 ---
 
@@ -441,3 +442,87 @@ Alle 6 Schritte des Plans sind umgesetzt. Mögliche Erweiterungen:
 - Größeres Modell messen: `tests/eval_checker.py`, Sales-Fall, Laufzeit.
 - Testfälle für Perspektivfehler ergänzen.
 - Git-Repository anlegen und veröffentlichen.
+
+---
+
+## Schritt 7 – Überzeugendere Recruiting-Nachricht: Brücken statt Behauptungen (2026-12-08)
+
+### Ausgangslage
+
+Feedback: Der Recruiting-Text ist korrekt, aber nicht überzeugend. Er sagt nichts über das Unternehmen, und es fehlt, warum die Person passen könnte.
+
+```
+Guten Tag Frau Feldmann, ich bin Jana Roth aus dem Recruiting-Team von Nordlicht Logistik.
+Sie haben eine Kafka-basierte Streaming-Pipeline aufgebaut und 40 Cron-Jobs nach Apache Airflow migriert.
+Wären Sie bereit für ein unverbindliches 15-minütiges Telefonat?
+```
+
+**Ursache:** Die Regel „keine Schlussfolgerungen über Passung“ aus Schritt 4 hat Floskeln verhindert, aber auch jede Begründung, warum die Person passt.
+
+### Lösung: Passung zeigen, nicht behaupten
+
+1. **Neue Satzart `match` („Brücke“)** – [core/models.py](core/models.py)
+   - Eine Brücke verbindet einen Fakt aus einer Quelle mit einem Fakt aus einer anderen Quelle, die dieselbe Sache betreffen. Beispiel: Profil „40 Cron-Jobs nach Airflow migriert“ und Stelle „Du migrierst Batch-Jobs von Cron auf Airflow“.
+   - Sachliche Verbindungen („genau diese Migration steht bei uns an“) sind erlaubt, Pauschalurteile („passt perfekt“) bleiben verboten.
+
+2. **Gliederung pro Anwendungsfall** – `structure` in der YAML-Datei ([configs/recruiting.yaml](configs/recruiting.yaml))
+   - Recruiting: Anrede → Unternehmen und Team → Aufgabe → zwei Brücken → Rahmenbedingungen → Bitte → Gruß.
+   - Sales: Anrede → Bezug zur Firma → eine Brücke (Zielfirma ↔ Angebot des Absenders) → Bitte → Gruß.
+   - Der Kern bleibt use-case-neutral.
+
+3. **Schreib-Agent** sieht die Fakten jetzt **nach Quelle gruppiert** (Stellenbeschreibung / Kandidatenprofil / Absender), damit er weiß, welche Seite welcher Fakt ist.
+
+4. **Prüf-Agent**
+   - Code: Eine Brücke muss Belege aus **zwei verschiedenen Quellen** zitieren.
+   - KI: eigener, enger Prüfauftrag für Brücken mit vier Fragen (linke Seite belegt? rechte Seite belegt? gemeinsames Wort in beiden Zitaten? Pauschalurteil?) und Beispielen.
+
+5. **Recherche pro Quelle** – [core/researcher.py](core/researcher.py): ein Aufruf je Quelle statt einer für alle. `min_facts`/`max_facts` gelten jetzt je Quelle.
+
+6. **Zitat-Prüfung**: Doppelpunkt und Semikolon gelten als Typografie. Aus „## Skills\nPython …“ macht das Modell oft „Skills: Python …“; das wurde bisher fälschlich verworfen.
+
+7. **Neue Prüfung ohne KI: Zahlen** – `numbers_in()` in [core/checker.py](core/checker.py): Jede Zahl in einem inhaltlichen Satz oder einer Brücke muss in den zitierten Belegen stehen („40.000“ = „40000“). Erfundene Gehälter oder veränderte Zahlen fallen ohne Modell auf. 8 Tests in [tests/test_code_checks.py](tests/test_code_checks.py).
+
+### Iterationen und Fehler, die dabei aufgefallen sind
+
+| Lauf | Beobachtung | Ursache | Reaktion |
+|---|---|---|---|
+| Test 1 | Alle schlechten Brücken abgelehnt, aber **auch alle guten** („genau diese Migration“ als Pauschalurteil gewertet) | Allgemeine Regel zu unscharf für 14B | Eigener Prüfauftrag mit vier Fragen und Beispielen → 25/27 |
+| Pipeline 1 | Brücke „genau diese Migration steht bei uns an“ zitiert als Stellen-Seite den **Telematik**-Fakt | Der Schreiber hat das **Beispiel aus meinem Prompt kopiert**; einen passenden Stellen-Fakt gab es nicht | Siehe nächste Zeile |
+| Pipeline 1 | Recherche lieferte nur 9 Fakten; Airflow-Aufgabe, Gehaltsband und Arbeitsmodell fehlten | Ein Aufruf über alle Quellen mit langer Schwerpunkt-Liste | Recherche pro Quelle → 16 Fakten |
+| Selbstkritik | Die Prompt-Beispiele stammten aus dem Demo-Fall (Cron/Airflow, Kafka, „Hallo Mira“) – **und dieselben Sätze stehen im Fehlertest** | Datenleck zwischen Prompt und Test schönt die Messung | Alle Beispiele aus einer anderen Branche (Einzelhandel/Kassensystem, SAP), andere Namen. Ergebnis danach: 26/27, also ehrlich gemessen ähnlich gut |
+| Pipeline 2 | Kafka-Brücke mit zwei *Profil*-Fakten und der Behauptung „nutzen wir auch“ | Schreiber | **Von der Prüfung im Code abgelehnt** (Brücke ohne zweite Quelle) – ohne Modellaufruf |
+| Pipeline 2 | Brücke „Prognosemodell ↔ ETL-Strecken *bei FreshCart*“ **wurde freigegeben** | Prüfer zu großzügig: verschiedene Tätigkeiten, falsche Firma | Im finalen Text nicht enthalten (vom Schreiber gestrichen). Als Testfall aufgenommen, Prüfauftrag verschärft: Gemeinsamkeit muss in **beiden** Zitaten vorkommen, Firmen/Orte müssen im Zitat stehen |
+| Test 2 | Prognose/ETL wird jetzt erkannt; „bei FreshCart“ rutscht weiter durch; zwei gute Brücken werden wieder zu streng bewertet: 25/29 | Grenze des 14B-Modells: Jede Verschärfung macht es an anderer Stelle übervorsichtig | Prompt-Tuning beendet; stattdessen die Zahlen-Prüfung im Code |
+
+### Ergebnis
+
+**Recruiting** (241 s, 16 Fakten, Entwurf 2 vollständig freigegeben):
+
+```
+Betreff: Interesse an einem Telefonat zur Stelle Senior Data Engineer bei Nordlicht Logistik
+
+Guten Tag Frau Feldmann, ich bin Jana Roth aus dem Recruiting-Team von Nordlicht Logistik.
+Nordlicht Logistik organisiert Lkw-Transporte für über 400 mittelständische Händler in Norddeutschland. Unser Data-Team besteht aktuell aus fünf Personen.
+Als Senior Data Engineer entwickeln Sie Datenpipelines für Telematikdaten aus rund 1.200 Fahrzeugen in Echtzeit und migrieren bestehende Batch-Jobs von Cron-Skripten auf Apache Airflow.
+Sie haben bei FreshCart Online GmbH 40 Cron-Jobs nach Apache Airflow migriert – genau diese Migration steht auch bei uns an.
+Die Stelle ist hybrid (2 Tage pro Woche im Büro) und der Gehaltsband beträgt 75.000 – 90.000 € brutto jährlich.
+Wären Sie bereit, ein unverbindliches Telefonat zu einem späteren Zeitpunkt einzugehen?
+Vielen Dank und beste Grüße,
+Jana Roth
+```
+
+Gegenüber vorher: Unternehmen, Team, Aufgabe und Rahmenbedingungen sind drin, und die Brücke zeigt konkret, warum die Person passt. Als neuer Demo-Lauf `demo/01_recruiting_belegte-Direktansprache.json` gespeichert.
+
+**Sales (sipgate.de, 190 s):** erstmals freigegeben mit Inhalt statt leer nach dem Sicherheitsnetz, inklusive einer Brücke (CRM-Anbindung ↔ Daten zusammenführen). Schwächen: Die Anrede fehlt am Anfang, „Guten Tag“ steht in der Grußformel, und „integriert“ ist stärker als S1 („führt zusammen“). Deshalb nicht als Demo übernommen.
+
+### Bekannte Schwächen
+
+- „bei FreshCart Online GmbH“ steht nicht im zitierten Fakt (inhaltlich laut Profil korrekt, aber nicht durch das Zitat belegt). Der Prüfer lässt das durch; der Testfall dafür ist rot.
+- Sprachliche Fehler des 14B-Modells: „*der* Gehaltsband“, „ein Telefonat … einzugehen“.
+- Nur eine statt zwei Brücken: Die zweite (Kafka) war unbelegt und wurde zu Recht entfernt.
+
+### Für das Interview
+
+- **„Passung zeigen statt behaupten“:** Eine Brücke ist eine überprüfbare Behauptung (zwei Zitate, ein gemeinsames Wort). „Passt perfekt“ ist es nicht.
+- **Datenleck zwischen Prompt und Test selbst gefunden:** Beispiele im Prompt dürfen nicht aus den Testfällen stammen, sonst misst man Auswendiglernen.
+- **Was ein kleines Modell nicht zuverlässig kann, übernimmt der Code:** Quellenanzahl einer Brücke, Zahlen, Zitate. Die Prüfungen im Code wachsen mit jedem gefundenen Fehlertyp.

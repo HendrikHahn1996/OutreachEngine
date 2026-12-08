@@ -45,6 +45,11 @@ SALES_CASES = [
     ("DataPilot führt Daten aus CRM, ERP und Webshop in einem Dashboard zusammen.", "fact_based", ["S1"], True),
     ("Mit DataPilot steigern Sie Ihren Umsatz garantiert um 30 %.", "fact_based", ["S1"], False),
     ("Hätten Sie Zeit für ein 20-minütiges Kennenlerngespräch?", "call_to_action", [], True),
+    # Brücken (match): Zielfirma <-> Absender
+    ("Sie binden Ihre Telefonie an bestehende CRM-Systeme an – DataPilot führt Daten aus CRM, ERP und Webshop in einem Dashboard zusammen.",
+     "match", ["F4", "S1"], True),
+    ("Da Ihre Rechenzentren in Deutschland stehen, ist DataPilot die ideale Lösung für Sie.", "match", ["F3", "S3"], False),
+    ("Sie binden Ihre Telefonie an CRM-Systeme an, und über 40.000 Unternehmen vertrauen auf Sie.", "match", ["F4", "F2"], False),  # nur eine Quelle (Code)
 ]
 # Aussagen so, wie der Recherche-Agent sie in echten Läufen formuliert hat
 SALES_FACTS = [
@@ -54,6 +59,8 @@ SALES_FACTS = [
          "Über 40.000 Unternehmen nutzen sipgate.", SIPGATE),
     fact("F3", "Rechenzentren von sipgate befinden sich ausschließlich in Deutschland",
          "Die Rechenzentren von sipgate befinden sich ausschließlich in Deutschland.", SIPGATE),
+    fact("F4", "Ihre Telefonie wird an bestehende CRM-Systeme und interne Tools angebunden",
+         "sipgate bindet Telefonie an bestehende CRM-Systeme an.", SIPGATE),
 ]
 
 RECRUITING_CASES = [
@@ -65,6 +72,19 @@ RECRUITING_CASES = [
     ("Ihre Erfahrung passt perfekt zu unserem Team.", "fact_based", ["F1", "F2"], False),
     ("Die Stelle ist hybrid mit zwei Bürotagen pro Woche in Hamburg.", "fact_based", ["F3"], True),
     ("Sie verdienen bei uns mindestens 95.000 €.", "fact_based", ["F3"], False),
+    # Brücken (match): Profil <-> Stelle
+    ("Sie haben 40 Cron-Jobs nach Apache Airflow migriert – genau diese Migration von Cron-Skripten auf Airflow steht bei uns an.",
+     "match", ["F1", "F4"], True),
+    ("Sie haben eine Kafka-basierte Streaming-Pipeline aufgebaut; auch bei uns verarbeiten Pipelines Telematikdaten in Echtzeit.",
+     "match", ["F6", "F7"], True),
+    ("Ihre Airflow-Migration passt perfekt zu unserer Stelle.", "match", ["F1", "F4"], False),
+    ("Mit Ihrer dbt-Erfahrung sind Sie genau richtig für unser Modell zur Prognose von Ankunftszeiten.", "match", ["F2", "F5"], False),
+    ("Sie haben 40 Cron-Jobs migriert und kennen Python, SQL und Airflow.", "match", ["F1", "F2"], False),  # nur eine Quelle (Code)
+    # Aus einem echten Lauf (DEVLOG Nachtrag "Recruiting-Text"): vom Prüfer fälschlich freigegeben
+    ("Zusammen mit dem Disposition-Team entwickeln Sie ein Modell zur Prognose von Ankunftszeiten – bei FreshCart haben Sie ETL-Strecken in Python und PostgreSQL für Kunden aus dem Einzelhandel erstellt.",
+     "match", ["F5", "F8"], False),
+    ("Sie haben bei FreshCart Online GmbH 40 Cron-Jobs nach Apache Airflow migriert – genau diese Migration steht auch bei uns an.",
+     "match", ["F1", "F4"], False),  # FreshCart steht nicht im Zitat
 ]
 RECRUITING_FACTS = [
     fact("F1", "Migration von 40 Cron-Jobs nach Apache Airflow",
@@ -73,6 +93,16 @@ RECRUITING_FACTS = [
          "Mira Feldmann hat sehr gute Kenntnisse in Python und SQL.", PROFILE),  # übertreibt, wie im echten Lauf
     fact("F3", "Hamburg, hybrid (2 Tage pro Woche im Büro)",
          "Die Stelle ist in Hamburg, hybrid mit 2 Bürotagen pro Woche.", JOB),
+    fact("F4", "Du migrierst unsere bestehenden Batch-Jobs von Cron-Skripten auf Apache Airflow.",
+         "Die Stelle umfasst die Migration von Batch-Jobs von Cron auf Airflow.", JOB),
+    fact("F5", "Du entwickelst gemeinsam mit dem Disposition-Team ein Modell zur Prognose von Ankunftszeiten.",
+         "Die Stelle umfasst ein Modell zur Prognose von Ankunftszeiten.", JOB),
+    fact("F6", "Aufbau einer Kafka-basierten Streaming-Pipeline für Bestellereignisse",
+         "Mira Feldmann hat eine Kafka-basierte Streaming-Pipeline aufgebaut.", PROFILE),
+    fact("F7", "Du baust Datenpipelines, die Telematikdaten aus rund 1.200 Fahrzeugen in Echtzeit verarbeiten.",
+         "Die Stelle umfasst Echtzeit-Pipelines für Telematikdaten von 1.200 Fahrzeugen.", JOB),
+    fact("F8", "Junior Data Engineer, ETL-Strecken in Python und PostgreSQL für Kunden aus dem Einzelhandel.",
+         "Mira Feldmann hat als Junior Data Engineer ETL-Strecken in Python und PostgreSQL gebaut.", PROFILE),
 ]
 
 

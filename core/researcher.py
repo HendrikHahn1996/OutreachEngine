@@ -32,9 +32,10 @@ Ziel der Nachricht: {goal}
 Achte besonders auf:
 {focus}
 
-Liefere zwischen {min_facts} und {max_facts} Fakten.
+Liefere aus dieser Quelle zwischen {min_facts} und {max_facts} Fakten. Gehe die Schwerpunkte einzeln durch –
+zu jedem Schwerpunkt, zu dem die Quelle etwas sagt, mindestens ein Fakt.
 
-Quellen:
+Quelle:
 {sources}"""
 
 LANG = {"de": "Deutsch", "en": "Englisch"}
@@ -62,26 +63,33 @@ def sender_facts(config: EngineConfig) -> list[Fact]:
 
 
 def research(config: EngineConfig, sources: list[Source]) -> tuple[list[Fact], list[Fact]]:
-    """Gibt (bestätigte Fakten inkl. Absender-Fakten, abgelehnte Fakten) zurück."""
-    user = USER_TEMPLATE.format(
-        description=config.description,
-        recipient=config.recipient,
-        goal=config.goal,
-        focus="\n".join(f"- {f}" for f in config.fact_focus),
-        min_facts=config.min_facts,
-        max_facts=config.max_facts,
-        sources=_format_sources(sources),
-    )
-    output = structured_call(
-        SYSTEM_PROMPT.format(language=LANG[config.language]), user, ResearchOutput
-    )
+    """Gibt (bestätigte Fakten inkl. Absender-Fakten, abgelehnte Fakten) zurück.
+
+    Ein Aufruf PRO QUELLE: Bekommt das Modell alle Quellen auf einmal, übersieht es bei
+    langen Schwerpunkt-Listen ganze Bereiche (z. B. fehlten Aufgaben und Gehaltsband der Stelle).
+    min_facts/max_facts gelten daher je Quelle.
+    """
+    candidates = []
+    for source in sources:
+        user = USER_TEMPLATE.format(
+            description=config.description,
+            recipient=config.recipient,
+            goal=config.goal,
+            focus="\n".join(f"- {f}" for f in config.fact_focus),
+            min_facts=config.min_facts,
+            max_facts=config.max_facts,
+            sources=_format_sources([source]),
+        )
+        output = structured_call(SYSTEM_PROMPT.format(language=LANG[config.language]), user, ResearchOutput)
+        for c in output.facts[: config.max_facts]:
+            candidates.append(c.model_copy(update={"source_id": source.id}))
 
     by_id = {s.id: s for s in sources}
     verified: list[Fact] = []
     rejected: list[Fact] = []
     seen_quotes: set[str] = set()
 
-    for candidate in output.facts[: config.max_facts]:
+    for candidate in candidates:
         source = by_id.get(candidate.source_id)
         ok = source is not None and quote_in_text(candidate.quote, source.text)
         # Fallback: Quellen-ID verwechselt, Zitat steht aber in einer anderen Quelle

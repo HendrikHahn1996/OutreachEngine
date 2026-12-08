@@ -23,7 +23,7 @@ from sources.web import FetchError
 ROOT = Path(__file__).resolve().parent
 
 ICON = {"supported": "✅", "unsupported": "❌", "generic": "💬", "violation": "⛔"}
-KIND_LABEL = {"fact_based": "Inhalt", "greeting": "Anrede/Gruß", "call_to_action": "Bitte"}
+KIND_LABEL = {"fact_based": "Inhalt", "match": "Brücke", "greeting": "Anrede/Gruß", "call_to_action": "Bitte"}
 
 st.set_page_config(page_title="Outreach-Engine", page_icon="✉️", layout="wide")
 

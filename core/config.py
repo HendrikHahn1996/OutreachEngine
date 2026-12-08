@@ -55,10 +55,22 @@ class EngineConfig(BaseModel):
     max_words: int = 120
 
     fact_focus: list[str] = Field(description="Worauf der Recherche-Agent achten soll")
-    min_facts: int = 3
-    max_facts: int = 12
+    min_facts: int = Field(default=3, description="Mindestzahl Fakten je Quelle")
+    max_facts: int = Field(default=12, description="Höchstzahl Fakten je Quelle")
     forbidden: list[str] = Field(default=[], description="Aussagen, die der Prüf-Agent immer ablehnt")
+    structure: list[str] = Field(
+        default=[], description="Gliederung der Nachricht, Abschnitt für Abschnitt (leer = Standardaufbau)"
+    )
     max_revision_rounds: int = 2
+
+    def source_label(self, url: str) -> str:
+        """Lesbare Herkunft einer Quelle, z. B. 'Stellenbeschreibung' statt 'input:job_description'."""
+        if url.startswith("config:"):
+            return "Absender"
+        if url.startswith("input:"):
+            name = url.removeprefix("input:")
+            return next((f.label for f in self.inputs if f.name == name), name)
+        return url
 
 
 def list_configs() -> list[str]:

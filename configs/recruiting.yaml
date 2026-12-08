@@ -28,15 +28,28 @@ recipient: "Die Person aus dem Kandidatenprofil"
 goal: "Interesse an einem unverbindlichen 15-minütigen Telefonat wecken."
 tone: "Sie-Form. Wertschätzend, konkret, auf Augenhöhe, keine Floskeln wie 'Ihr spannendes Profil'."
 language: de
-max_words: 140
+max_words: 180
 
 fact_focus:
-  - "Konkrete Anforderungen und Aufgaben der Stelle"
+  - "Das Unternehmen: Branche, Größe, Kunden, Zahlen (z. B. Anzahl Kunden, Fahrzeuge)"
+  - "Das Team und woran es gerade arbeitet"
+  - "Konkrete Projekte und Aufgaben der Stelle, möglichst mit Zahlen"
+  - "Anforderungen der Stelle"
   - "Rahmenbedingungen: Ort, Remote, Gehaltsband, Benefits"
-  - "Passende Erfahrungen, Projekte und Skills aus dem Profil"
-  - "Überschneidungen zwischen Stelle und Profil"
-min_facts: 4
-max_facts: 14
+  - "Konkrete Erfahrungen, Projekte (mit Zahlen) und Skills aus dem Profil"
+# je Quelle (Stellenbeschreibung, Profil)
+min_facts: 5
+max_facts: 12
+
+# Gliederung: Firma und Aufgabe vorstellen, dann Passung über belegte Brücken zeigen
+structure:
+  - "Anrede mit Nachname und kurze Vorstellung des Absenders (greeting)"
+  - "Das Unternehmen und das Team: ein Satz mit konkreten Zahlen (fact_based)"
+  - "Die Aufgabe: ein Satz zu einem konkreten Projekt der Stelle (fact_based)"
+  - "Warum die Person: zwei Brücken (match). Jede verbindet eine konkrete Erfahrung aus dem Profil mit der passenden Aufgabe oder Anforderung der Stelle."
+  - "Rahmenbedingungen: Arbeitsort/Arbeitsmodell und Gehaltsband (fact_based)"
+  - "Bitte um ein unverbindliches Telefonat (call_to_action)"
+  - "Grußformel mit dem Namen des Absenders (greeting)"
 
 forbidden:
   - "Erfundene oder veränderte Gehaltszahlen (das Gehaltsband aus der Stellenbeschreibung darf unverändert genannt werden)"
