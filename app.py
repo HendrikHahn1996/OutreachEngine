@@ -14,7 +14,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from core.config import EngineConfig, list_configs, load_config
+from core.config import EngineConfig, has_profile, list_configs, load_config, reset_profile, save_profile
 from core.llm import LLMError, describe
 from core.models import STATUS_LABEL, Claim, Fact, RunResult
 from core.pipeline import list_demo_runs, list_runs, load_run, run
@@ -151,8 +151,70 @@ STEP_CSS = """<style>
 """
 
 
+def profile_editor(config: EngineConfig) -> None:
+    """Absender und Nachrichtenwerte bearbeiten; gespeichert in profiles/<name>.yaml."""
+    own = has_profile(config.name)
+    title = f"👤 Profil: {config.sender.name}, {config.sender.organization}"
+    with st.expander(title + (" · eigenes Profil" if own else " · Standard"), expanded=False):
+        st.caption(
+            "Diese Werte nutzt der Schreib-Agent. Absender-Fakten gelten als belegt, "
+            "darum nur Aussagen eintragen, die wirklich stimmen. Ein Fakt pro Zeile."
+        )
+        version = st.session_state.get(f"profile-version-{config.name}", 0)
+        k = f"{config.name}-profile-{version}"  # neuer Key nach Speichern/Zurücksetzen -> Felder neu befüllt
+        with st.form(f"profile-{config.name}"):
+            c1, c2, c3 = st.columns(3)
+            name = c1.text_input("Name", value=config.sender.name, key=f"{k}-name")
+            role = c2.text_input("Rolle", value=config.sender.role, key=f"{k}-role")
+            org = c3.text_input("Unternehmen", value=config.sender.organization, key=f"{k}-org")
+            facts = st.text_area(
+                "Fakten über den Absender (einer pro Zeile)",
+                value="\n".join(f.statement for f in config.sender.facts),
+                height=120, key=f"{k}-facts",
+            )
+            recipient = st.text_input("Empfänger", value=config.recipient, key=f"{k}-recipient")
+            goal = st.text_input("Ziel der Nachricht", value=config.goal, key=f"{k}-goal")
+            tone = st.text_area("Ton", value=config.tone, height=68, key=f"{k}-tone")
+            c4, c5 = st.columns(2)
+            language = c4.selectbox("Sprache", options=["de", "en"], index=["de", "en"].index(config.language),
+                                    key=f"{k}-language")
+            max_words = c5.number_input("Maximale Wortzahl", min_value=40, max_value=400, step=10,
+                                        value=config.max_words, key=f"{k}-max_words")
+            b1, b2 = st.columns(2)
+            save = b1.form_submit_button("Profil speichern", type="primary", use_container_width=True)
+            reset = b2.form_submit_button("Auf Standard zurücksetzen", use_container_width=True, disabled=not own)
+
+        if save:
+            profile = {
+                "sender": {
+                    "name": name.strip(), "role": role.strip(), "organization": org.strip(),
+                    "facts": [{"statement": line.strip()} for line in facts.splitlines() if line.strip()],
+                },
+                "recipient": recipient.strip(), "goal": goal.strip(), "tone": tone.strip(),
+                "language": language, "max_words": int(max_words),
+            }
+            empty = [label for label, v in [("Name", name), ("Unternehmen", org), ("Ziel", goal)] if not v.strip()]
+            if empty:
+                st.warning(f"Bitte ausfüllen: {', '.join(empty)}")
+            else:
+                try:
+                    save_profile(config.name, profile)
+                except ValueError as e:
+                    st.error(f"Profil ungültig: {e}")
+                else:
+                    st.session_state[f"profile-version-{config.name}"] = version + 1
+                    st.toast("Profil gespeichert.")
+                    st.rerun()
+        if reset:
+            reset_profile(config.name)
+            st.session_state[f"profile-version-{config.name}"] = version + 1
+            st.toast("Standardwerte aus der Konfiguration wiederhergestellt.")
+            st.rerun()
+
+
 st.title(config.label)
 st.caption(config.description)
+profile_editor(config)
 
 # Beispiel-Auswahl (aus der Konfiguration). Ein Wechsel füllt die Felder neu.
 example_values: dict[str, str] = {}

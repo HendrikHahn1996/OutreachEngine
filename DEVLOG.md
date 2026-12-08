@@ -545,3 +545,20 @@ Gegenüber vorher: Unternehmen, Team, Aufgabe und Rahmenbedingungen sind drin, u
 ### Stand
 
 `check_setup.py` und die App laden alle vier Sets. Ganze Pipeline-Läufe für die neuen Beispiele stehen noch aus (der Testlauf wurde abgebrochen). Die Auswertung und mögliche Demo-Läufe folgen.
+
+## Schritt 9 – Profil-Einstellungen in der Oberfläche (2026-12-08)
+
+### Was gemacht wurde
+
+- **Bereich „👤 Profil“** über dem Eingabeformular, je Anwendungsfall: Name, Rolle, Unternehmen, Absender-Fakten (einer pro Zeile), Empfänger, Ziel, Ton, Sprache und maximale Wortzahl. Mit „Profil speichern“ und „Auf Standard zurücksetzen“.
+- **Speicherort `profiles/<anwendungsfall>.yaml`:** Das Profil überschreibt nur diese Felder (`PROFILE_FIELDS` in `core/config.py`). `configs/*.yaml` bleibt unverändert und ist der Standard. `profiles/` ist in `.gitignore`, weil dort echte Firmendaten stehen können.
+- `load_config()` wendet das Profil automatisch an, also gilt es auch für die Kommandozeilen-Skripte. `load_config(name, use_profile=False)` liefert den reinen Standard.
+- Vor dem Speichern wird das zusammengeführte Ergebnis gegen `EngineConfig` validiert. Ungültige Werte landen also nicht auf der Platte.
+
+### Entscheidung
+
+Die YAML-Datei wird bewusst nicht überschrieben: `yaml.safe_dump` würde die Kommentare in `configs/` löschen, und die Demo-Werte sollen im Repo erhalten bleiben. Die Trennung „Standard im Repo, eigene Werte lokal“ ist dieselbe wie bei `.env.example` und `.env`.
+
+### Test
+
+Mit Streamlit AppTest: Werte geändert und gespeichert, dann geprüft, dass `load_config` die neuen Werte liefert, der Standard unverändert ist und die Überschrift „eigenes Profil“ zeigt. Danach zurückgesetzt, die Datei war wieder weg. Leere Zeilen in den Fakten werden ignoriert.

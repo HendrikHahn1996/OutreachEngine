@@ -102,9 +102,54 @@ def list_configs() -> list[str]:
     return sorted(p.stem for p in CONFIG_DIR.glob("*.yaml"))
 
 
-def load_config(name: str) -> EngineConfig:
+# ---------------------------------------------------------------------------
+# Profil: eigene Werte für Absender und Nachricht, ohne die YAML in configs/ zu ändern.
+# Liegt in profiles/<name>.yaml (nicht eingecheckt) und überschreibt nur diese Felder.
+# ---------------------------------------------------------------------------
+
+PROFILE_DIR = ROOT / "profiles"
+PROFILE_FIELDS = ("sender", "recipient", "goal", "tone", "language", "max_words")
+
+
+def profile_path(name: str) -> Path:
+    return PROFILE_DIR / f"{name}.yaml"
+
+
+def has_profile(name: str) -> bool:
+    return profile_path(name).is_file()
+
+
+def profile_of(config: EngineConfig) -> dict:
+    """Die Profil-Felder einer Konfiguration als einfaches dict (für Formular und Speichern)."""
+    return config.model_dump(include=set(PROFILE_FIELDS))
+
+
+def save_profile(name: str, profile: dict) -> EngineConfig:
+    """Prüft das Profil gegen die Konfiguration und speichert es. Gibt die neue Konfiguration zurück."""
+    profile = {k: v for k, v in profile.items() if k in PROFILE_FIELDS}
+    config = EngineConfig.model_validate({**_load_base(name), **profile})  # wirft bei ungültigen Werten
+    PROFILE_DIR.mkdir(exist_ok=True)
+    profile_path(name).write_text(
+        yaml.safe_dump(profile_of(config), allow_unicode=True, sort_keys=False), encoding="utf-8"
+    )
+    return config
+
+
+def reset_profile(name: str) -> None:
+    profile_path(name).unlink(missing_ok=True)
+
+
+def _load_base(name: str) -> dict:
     path = CONFIG_DIR / f"{name}.yaml"
     if not path.exists():
         raise FileNotFoundError(f"Keine Konfiguration '{name}' in {CONFIG_DIR} (vorhanden: {list_configs()})")
-    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def load_config(name: str, *, use_profile: bool = True) -> EngineConfig:
+    """Lädt configs/<name>.yaml; ein gespeichertes Profil überschreibt Absender und Nachrichtenwerte."""
+    data = _load_base(name)
+    if use_profile and has_profile(name):
+        profile = yaml.safe_load(profile_path(name).read_text(encoding="utf-8")) or {}
+        data.update({k: v for k, v in profile.items() if k in PROFILE_FIELDS})
     return EngineConfig.model_validate(data)

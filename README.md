@@ -51,6 +51,8 @@ forbidden:
 
 Eingabefelder, Absender, Ziel, Ton, Länge, Gliederung, Recherche-Schwerpunkte, Verbote und Beispiel-Eingaben stehen in der Konfiguration. Die Oberfläche erzeugt ihre Formulare daraus. **Ein neuer Anwendungsfall braucht eine neue YAML-Datei und keinen neuen Code.**
 
+**Eigenes Profil:** In der Oberfläche lassen sich unter „👤 Profil“ Absender, Absender-Fakten, Empfänger, Ziel, Ton, Sprache und Wortlimit anpassen. Gespeichert wird in `profiles/<anwendungsfall>.yaml` (nicht eingecheckt). Die Werte überschreiben die Standardwerte aus `configs/` und gelten auch für die Kommandozeile.
+
 Auch der KI-Anbieter ist Konfiguration: `LLM_PROVIDER=ollama` (lokal, kostenlos) oder `anthropic` (Claude).
 
 ## Schnellstart
