@@ -1,0 +1,46 @@
+# Anwendungsfall: Recruiting-Ansprache
+# Input: Stellenbeschreibung + (fiktives) Kandidatenprofil -> belegte Direktansprache
+
+name: recruiting
+label: "Recruiting – Direktansprache"
+description: "Persönliche Ansprache einer Kandidatin / eines Kandidaten, belegt durch Stelle und Profil."
+
+inputs:
+  - name: job_description
+    label: "Stellenbeschreibung"
+    kind: text
+    help: "Text der Stellenanzeige einfügen"
+    example_file: "examples/stellenbeschreibung.md"
+  - name: candidate_profile
+    label: "Kandidatenprofil (fiktiv)"
+    kind: text
+    help: "Lebenslauf/Profiltext einfügen – bitte keine echten Personendaten"
+    example_file: "examples/kandidatenprofil.md"
+
+sender:
+  name: "Jana Roth"
+  role: "Talent Acquisition"
+  organization: "Nordlicht Logistik GmbH (fiktiv)"
+  facts:
+    - statement: "Jana Roth ist im Recruiting-Team von Nordlicht Logistik für technische Rollen zuständig."
+
+recipient: "Die Person aus dem Kandidatenprofil"
+goal: "Interesse an einem unverbindlichen 15-minütigen Telefonat wecken."
+tone: "Sie-Form. Wertschätzend, konkret, auf Augenhöhe, keine Floskeln wie 'Ihr spannendes Profil'."
+language: de
+max_words: 140
+
+fact_focus:
+  - "Konkrete Anforderungen und Aufgaben der Stelle"
+  - "Rahmenbedingungen: Ort, Remote, Gehaltsband, Benefits"
+  - "Passende Erfahrungen, Projekte und Skills aus dem Profil"
+  - "Überschneidungen zwischen Stelle und Profil"
+min_facts: 4
+max_facts: 14
+
+forbidden:
+  - "Erfundene oder veränderte Gehaltszahlen (das Gehaltsband aus der Stellenbeschreibung darf unverändert genannt werden)"
+  - "Annahmen über Wechselwillen, Privatleben, Alter, Herkunft oder Gesundheit"
+  - "Zusagen zu Beförderung oder Einstellung"
+
+max_revision_rounds: 2

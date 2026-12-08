@@ -1,0 +1,291 @@
+{
+  "config_name": "sales",
+  "inputs": {
+    "company_url": "https://adstark.de/"
+  },
+  "model": "ollama:qwen2.5:14b",
+  "started_at": "2026-12-08T10:47:00.229158Z",
+  "duration_s": 247.1777328749995,
+  "sources": [
+    {
+      "id": "Q1",
+      "url": "https://adstark.de/",
+      "title": "Adstark®. Wachstumspartner für Mitarbeitergewinnung",
+      "text": "Der Adstark® DataPool gleicht Ihre offene Stelle täglich mit 26 Mio. Metadaten ab und spricht genau die Fachkräfte an, die fachlich und regional passen, auch die, die gerade nicht aktiv suchen.\nUnternehmen, die mit Adstark® Mitarbeiter gewinnen\nAdstark® mit Kunden vor Ort\nKennen Sie das?\nTech-enabled Recruiting statt Entweder-oder. Für ein Drittel der Kosten eines Headhunters.\nBisher mussten Sie sich entscheiden: Stellenportale liefern Masse, Headhunter sprechen gezielt an, sind aber teuer, und Zeitarbeit überbrückt nur. Mit Tech-enabled Recruiting verbinden wir datenbasierte Ansprache über digitale Medien mit gezieltem Recruiting, bis zur Einstellung. Weil unsere Abläufe präziser und schlanker sind, kostet Sie eine Besetzung nur rund ein Drittel dessen, was ein Headhunter berechnet.\n- 0Bewerbungen\n- 0passende Bewerbungen\n- Stellenportale\nSammeln statt filtern.\n- Anzeigen erreichen nur, wer gerade aktiv sucht. Das sind die wenigsten. Was ankommt, ist Masse: falsche Region, falsche Qualifikation, manchmal falsches Land. Sichten kostet Ihr Team Zeit, die es nicht hat.\n- JKKandidat J. K.Elektroniker · Senior\n- Jahresgehalt 65.000 €\n- Rechnung · Beispiel\n- Vermittlungshonorar 30 %\n- 0 €\n- FÄLLIG\n- Headhunter\nGezielte Ansprache, hohe Rechnung.\n- Personalvermittler sprechen Kandidaten direkt an, berechnen dafür aber ein hohes Honorar pro Einstellung. Oft greifen sie auf denselben kleinen Pool zurück, den auch Ihre Wettbewerber angeboten bekommen.\n- 6 Monateunterbesetzt\n- Planbarkeit\n- J\n- F\n- M\n- A\n- M\n- J\n- J\n- A\n- S\n- O\n- N\n- D\n- Zeitarbeit & Agenturen\nÜberbrücken, aber nicht besetzen.\n- Zeitarbeit hält den Betrieb am Laufen, löst den Engpass aber nicht. Reichweiten-Agenturen liefern Bewerbungen, doch Bewerbungen sind keine Mitarbeiter. Am Ende bleibt die Stelle offen.\nTech-enabled Recruiting in einem schlanken Prozess. Präzise wie ein Headhunter. Zu einem Drittel der Kosten.\nQualifikationErfahrungStandortMobilitätWechselstatus\n- SWElektroniker · 8 Jahre94 %11 km · wechselbereit\n- DBElektroniker · 5 Jahre88 %19 km · offen\n- AYMechatroniker · 6 Jahre79 %24 km · wechselbereit\n- RHElektroniker · 3 Jahre61 %34 km · außerhalb Radius\n3 passende Profile, Ansprache läuft\n01\nAdstark® DataBase\nBevor eine Anzeige läuft, kennen wir schon Kandidaten.\nIn der Adstark® DataBase liegen die Profile von Kandidaten, die bereits mit uns in Kontakt waren. Qualifikation, Berufserfahrung, Standort, Mobilität und Wechselbereitschaft sind strukturiert erfasst. Für jede neue Stelle gleichen wir zuerst diese Profile ab und sprechen passende Kandidaten direkt an, noch bevor eine neue Kampagne startet.\n270.000Kandidaten bereits in der Adstark® DataBase\n- Abgleich nach Qualifikation, Erfahrung und Standort\nEndlich Bewerbungen von Kandidaten, die auch in Ihrer Region wohnen.\nAus dem DataPool mit 26 Mio. Metadaten bilden wir einen statistischen Zwilling Ihrer Zielgruppe. Unsere Kampagnen erreichen damit genau die Fachkräfte, die fachlich und regional passen, und zeigen, warum sich ein Wechsel zu Ihnen lohnt.\n26 Mio.Metadaten im DataPool\n- Abgleich nach Qualifikation und Region\n- Arbeitgeberauftritt mit klaren Gründen für den Wechsel\nUnser Recruiting-Team spricht persönlich mit den Bewerbern, klärt Qualifikation, Wechselmotivation und Verfügbarkeit und stellt Ihr Angebot als Arbeitgeber vor. Sie lernen nur Fachkräfte kennen, die zu Ihrem Zielprofil passen und Interesse an einem Gespräch haben.\nAdstark BMSBewerbermanagement · Elektroniker (m/w/d) live\nNeue BewerbungNeu1\nIn PrüfungPrüfung2\nSBSara B.\nUnterlagen werden geprüft\nTRTim R.\nRückruf geplant\nA — Top-KandidatA-Kandidat1\nMWMia W.\nA Passt sehr gut\nB — BackupBackup1\nLMLea M.\nB Rückfrage sinnvoll\nJKJonas K.Beispiel\nElektroniker · gerade eben\n04\nAdstark® Bewerbermanagement\nSie sehen den Fortschritt. Wir steuern den Prozess.\nIm Bewerbermanagement sehen Sie jederzeit, wo jeder Kandidat steht. Ihr fester Ansprechpartner koordiniert Rückmeldungen, Termine und die nächsten Schritte. Arbeiten Sie bereits mit einem eigenen System, übergeben wir die Bewerbungen dorthin.\nAlle dargestellten Werte stammen aus den Fallstudien der jeweiligen Kunden.\nFür Unternehmensgruppen\nMehrere Standorte. Ein Prozess. Ihr System.\nSie arbeiten bereits mit einem Bewerbermanagementsystem? Dann bleibt es dabei. Wir liefern vorgeprüfte Bewerbungen für jeden Standort direkt hinein, ohne dass Ihr Team Abläufe umstellen muss.\nBewerbungen je Standort, live übergebenBeispiel · schematisch\n- Ihre Standorte\n- Freiburg\n- Stuttgart\n- München\n- Zürich\n- Adstark®\n- Abgleich und Vorprüfung\n- Ihr Bewerbermanagement\n- zum Beispiel\n- und weitere\n01\nEin Ansprechpartner für alle Standorte\nPositionen, Prioritäten und Abstimmungen laufen über eine Stelle. Den Stand aller Stellen sehen Sie an einem Ort.\n02\nKampagnen je Region\nJeder Standort wird dort sichtbar, wo seine Fachkräfte leben und arbeiten, gesteuert über den DataPool.\n03\nÜbergabe in Ihr System\nVorgeprüfte Bewerbungen landen per Schnittstelle direkt in Ihrem Bewerbermanagement. Ihr Team arbeitet weiter wie gewohnt.\nSoftware, Dienstleistung und Beratung. Aus einer Hand.\nSie bekommen nicht nur Bewerbungen. Sie bekommen das Werkzeug, die Umsetzung und einen Ansprechpartner, der den Weg bis zur Einstellung mit Ihnen geht.\n01\nSoftware\nUnser Bewerbermanagementsystem ist für Sie inklusive.\n- Ja. Wir betreuen über 800 Unternehmen aus Handwerk, Industrie, Bau, Pflege, Klinik, Gastronomie und Personaldienstleistung, sowohl in Großstädten als auch in ländlichen Regionen. Die Frage ist nicht, ob datenbasierte Mitarbeitergewinnung in Ihrer Branche funktioniert, sondern wie präzise wir Ihre Zielgruppe ansprechen.\nWie schnell sehen wir erste Bewerbungen?\n- Erste Bewerbungen treffen in der Regel innerhalb von 7 Tagen nach Kampagnenstart ein. Der Kampagnenstart selbst erfolgt etwa 14 Tage nach dem Erstgespräch, abhängig davon, wie schnell wir gemeinsam Material und Briefing finalisieren.\nWas unterscheidet Adstark® von klassischen Anbietern?\n- Klassische Anbieter starten bei jeder Kampagne von vorne. Wir nicht. Unser DataPool mit 26 Mio. Metadaten liefert sofort einen statistischen Zwilling Ihrer Zielgruppe. Das spart Lernphasen, reduziert Streuverlust und führt schneller zu Ergebnissen. Wir verstehen uns als Wachstumspartner, nicht als Werbedienstleister.\nWas kostet eine typische Kampagne und ab wann lohnt sie sich?\n- Wir arbeiten mit transparenten Monatsbudgets, abgestimmt auf Stellenanzahl und Region. Die Investition rechnet sich in der Regel ab der ersten Einstellung, gemessen an den Kosten, die unbesetzte Stellen oder Headhunter sonst verursachen würden. Konkrete Zahlen besprechen wir gerne im kostenlosen Erstgespräch.\nWie lang ist die Mindestlaufzeit?\n- Wir starten mit einer Mindestlaufzeit von 30 Tagen und sind danach monatlich kündbar. Sie gehen kein Jahresrisiko ein. Wir müssen uns jeden Monat neu beweisen.\nWas genau ist der DataPool und ist das DSGVO-konform?\n- Unser DataPool ist eine Sammlung aggregierter Meta-Daten. Muster und Cluster aus rund 26 Mio. Metadaten, keine personenbezogenen Daten. Wir nutzen ausschließlich anonymisierte statistische Erkenntnisse, um Ihre Kampagne präziser auszusteuern. Das ist vollumfänglich DSGVO-konform.\nWas passiert, wenn keine passenden Bewerbungen kommen?\n- Wir optimieren wöchentlich auf Basis konkreter Daten: Anzeigenmotive, Texte, Zielgruppen-Cluster. Sollte sich abzeichnen, dass die Stelle in Ihrer Region mit unserem Ansatz nicht besetzbar ist, sagen wir Ihnen das offen, statt Budget zu verbrennen.\nIch habe schon mal Anzeigen geschaltet und es lief nicht. Warum jetzt mit Ihnen?\n- Anzeigen ohne strategische Hiring-Logik führen oft zu vielen Klicks und wenigen passenden Bewerbungen. Wir kombinieren Targeting aus dem DataPool mit Erfahrung aus 5.000+ erfolgreichen Besetzungen und qualifizieren Bewerbungen vor, bevor sie auf Ihrem Tisch landen.",
+      "truncated": false
+    },
+    {
+      "id": "Q2",
+      "url": "https://adstark.de/ueber-uns",
+      "title": "Über uns",
+      "text": "Warum es uns gibt\nFachkräftemangel ist kein Schicksal. Sondern lösbar.\nMit unserem DataPool aus 26 Mio. Metadaten und 270.000 Kandidaten in der Adstark® DataBase erreichen wir genau die Menschen, die zu Ihrem Betrieb passen. Auch die, die gerade nicht suchen.\n  2021\n- Gegründet\n  +800\n- Partnerunternehmen\n  +5.000\n- Einstellungen\n  +26 Mio.\n- Metadaten\nin Freiburg im Breisgau\nvom Handwerksbetrieb bis zum Konzern\nqualifizierte Besetzungen seit 2021\nim eigenen DataPool, DSGVO-konform aggregiert\nUnsere Werte\nWas uns antreibt, jeden Tag.\n- Datenbasiert statt Bauchgefühl Jede Kampagne startet mit den Zahlen aus unserem DataPool. Wir raten nicht, wen wir ansprechen, wir wissen es, und justieren wöchentlich nach.\n- Radikal transparent Sie sehen jederzeit, was eine Kampagne kostet, was sie bringt und wo wir nachsteuern. Kein Black-Box-Marketing, keine geschönten Reports.\n- Partner auf Augenhöhe Wir verstehen uns als Wachstumspartner, nicht als Dienstleister auf Abruf. Ihr Bedarf bestimmt die Strategie, nicht unser Standard-Paket.\n- Regional gedacht Gute Mitarbeiter kommen aus der Region, nicht aus der ganzen Republik. Unsere statistischen Zwillinge sorgen für Reichweite genau dort, wo Sie sie brauchen.\nUnser Team\nDie Menschen hinter Adstark®.\nRecruiter, Kampagnenprofis, Kreative und Analysten, alle in Freiburg und alle mit demselben Ziel: Ihre Stelle besetzen.\n- +3 weitere Kollegen\n- Ihr Platz im Team? Zu den offenen Stellen →\nUnser Weg\nVon der ersten Idee zu 5.000+ Besetzungen.\nDie wichtigsten Meilensteine der letzten sieben Jahre.\n- 2020 Die Idee Erste Kampagnen für Betriebe aus der Region zeigen: Die richtigen Fachkräfte sind erreichbar, man muss sie nur gezielt ansprechen.\n- 2021 Gründung in Freiburg Die Adstark Deutschland GmbH startet mit einer klaren Überzeugung: Mitarbeitergewinnung gehört datenbasiert gedacht.\n- 2021 Q1 Umzug ins zweite Büro mit 400 m² Das Team wächst, wir ziehen um: 400 Quadratmeter in Freiburg mit Platz für Recruiting, Kampagnen und Kundentermine.\n- 2022 Der DataPool entsteht Aus aggregierten, anonymisierten Meta-Daten entsteht die Grundlage für statistische Zwillinge, bis heute unser wichtigstes Alleinstellungsmerkmal.\n- 2023 Über 300 Partnerunternehmen Vom Handwerksbetrieb bis zur Klinikgruppe setzen immer mehr Unternehmen auf planbare Bewerbungen statt auf Stellenportale.\n- 2024 Q1 Unser Buch erscheint Wir schreiben auf, was wir aus Tausenden Besetzungen gelernt haben, als Praxisbuch für Unternehmer und Personalverantwortliche.\n- 2024 Q4 Beginn der Adstark® DataBase Wir beginnen, jede Bewerbung strukturiert zu erfassen. Neue Stellen gleichen wir seitdem zuerst mit Kandidaten ab, die schon mit uns in Kontakt waren.\n- 2025 Q3 Über 5.000 Bücher versendet Unser Praxisbuch ist bei mehr als 5.000 Unternehmern und Personalverantwortlichen angekommen.\n- 2025 Q4 Unser erstes Event mit Kunden und Partnern Gemeinsam mit Region im Blick laden wir zum ersten Mal Kunden und Partner ein: Podium, Austausch und ein Abend unter Unternehmern aus der Region.\n- März 2026 Launch unseres eigenen BMS Mit dem Adstark® BMS starten wir unser eigenes Bewerbermanagement, exklusiv für Kunden und Partner. Jede Bewerbung, jeder Status und jeder Termin an einem Ort.\n- Heute 800+ Kunden, 5.000+ Besetzungen, 270.000+ Kandidaten Über 270.000 Kandidaten in der Adstark® DataBase, ein wachsendes Team in Freiburg und ein Anspruch, der gleich geblieben ist: Recruiting, das messbar funktioniert.\nEinblicke\nSo sieht es bei uns aus.\nSponsoring\nWir sind Sponsor des EHC Freiburg.\nFreiburg ist unser Zuhause. Deshalb unterstützen wir ab sofort die Wölfe des EHC Freiburg in der DEL2. Unser Logo hängt jetzt an der Bande, und bei den Heimspielen drücken wir von der Tribüne aus die Daumen.\nZum EHC Freiburg\n5.000+\nversendete Exemplare\nDas Recruitingbuch von Ruslan Ilyassov\nUnser Wissen. Zum Nachlesen.\nWas wir aus über 1.000 Recruiting-Kampagnen gelernt haben, als Praxisbuch für Unternehmer und Personalverantwortliche: die richtigen Mitarbeiter finden, die Arbeitgebermarke stärken und Fachkräfte zeiteffizient einstellen.\n- Inklusive Workbook mit Schritt-für-Schritt-Anleitung\n- Kostenloses Exemplar, nur 6,95 € Versandpauschale\n- In 3 Tagen bei Ihnen\nStandort\nAus Freiburg für den gesamten DACH-Raum.\nKontakt\nLassen Sie uns sprechen.\nMitarbeitergewinnung, Arbeitgebermarke, Presse oder Bewerbung: Schreiben Sie uns. Sie bekommen in der Regel innerhalb von 24 Stunden eine persönliche Rückmeldung.\nUnser Team in Freiburg\nMo bis Fr erreichbar\n- Telefon\n  +49 761 76 99 95 90\n  info@adstark.de\n- Kunden im DACH-Raum\n  800+\n  Kunden im DACH-Raum\n- Besetzungen\n  5.000+\n  Besetzungen\n- Agentur-Score\n  4,7 ★\n  Agentur-Score",
+      "truncated": false
+    },
+    {
+      "id": "Q3",
+      "url": "https://adstark.de/karriere",
+      "title": "Karriere",
+      "text": "Karriere bei Adstark® · 8 offene Stellen\nEin Team. Eine Mission.\nWir stellen nur ein, wer den Unterschied macht. Für Menschen, die mehr wollen als einen Job: klare Ziele, eine steile Lernkurve und eine Vergütung, die Leistung belohnt.\n- offene Stellen\n  8\n  offene Stellen\n- in Freiburg gegründet\n  2021\n  in Freiburg gegründet\n- Jahre im Team\n  Ø 26\n  Jahre im Team\nUnsere Mission\nWir helfen Unternehmen aus dem Mittelstand, die Fachkräfte zu finden, die ihnen fehlen. Mit Daten statt Bauchgefühl und einem Team, das Verantwortung übernimmt. Über 5.000 Besetzungen später sind wir noch lange nicht fertig.\nUnser Anspruch\nWir suchen A-Player. Nicht jeden.\nUns geht es nicht um möglichst viele Bewerbungen, sondern um die richtigen. Wer zu uns kommt, will gewinnen und wird dafür belohnt.\n- 01 Elite-Team statt Kollegen Jeder hier wurde handverlesen. Nicht, weil wir nett sind, sondern weil wir die Besten wollen. Du arbeitest mit Menschen, die genauso hungrig sind wie du und dich pushen, besser zu werden.\n- 02 Verdiene, was du wert bist Wer Außergewöhnliches will, leistet Außergewöhnliches. Intensive Arbeitstage? Ja. Überdurchschnittliche Vergütung? Definitiv. Bei uns wird Leistung belohnt, nicht Anwesenheit.\n- 03 Wir bringen dir alles bei Intensive Einarbeitung in unsere Strukturen und eine persönliche Ansprechperson, die mit dir durch jeden Schritt geht. Dein Erfolg ist unser Erfolg.\n- 04 Hunger schlägt Lebenslauf Jahrelange Berufserfahrung ist kein Muss. Was zählt, sind Ehrgeiz, Lernbereitschaft und der Wille, jeden Tag ein Stück besser zu werden.\nEhrlich gesagt\nAdstark ist nichts für dich, wenn …\n- Du suchst einen ruhigen Job, bei dem es reicht, die Stunden abzusitzen.\n- Ein „Nein“ wirft dich aus der Bahn, statt dich anzuspornen.\n- Du nimmst Feedback persönlich, statt daraus zu lernen.\n- Durchschnitt reicht dir.\nVier Bereiche, acht Stellen\nWo willst du wachsen?\nVier Bereiche, ein Anspruch: Ergebnisse, die bei unseren Kunden ankommen und die man in deiner Entwicklung sieht.\n- 01VertriebB2B-Vertrieb mit Geschäftsführern aus Handwerk und Mittelstand, vom ersten Kontakt bis zur langfristigen Partnerschaft.Hier kannst du unverschämt viel verdienen.Offene Stellen\n- 02Recruiting & KundenFachkräfte und Unternehmen zusammenbringen und unsere Kunden so betreuen, dass sie bleiben.Offene Stellen\n- 03KreationAnzeigen, Karriereseiten und Markenauftritte, die messbar Bewerbungen bringen.Offene Stellen\n- 04IT & DatenBewerbermanagement, DataBase und Automatisierung: die Technik hinter unseren Ergebnissen.Offene Stellen\nGeschäftsführung\n„Bei uns zählt, was beim Kunden ankommt. Wer Verantwortung übernehmen will, bekommt sie früh, und wer liefert, wächst mit.“\nRuslan Ilyassov\nGeschäftsführung · Adstark Deutschland GmbH\nDeine ersten 30 Tage\nSchnelles Onboarding.\nEine feste Ansprechperson, ein Arbeitsplatz, der am ersten Tag steht, und ein klarer Plan: erst Werkzeuge und Abläufe, dann echte Projekte an der Seite erfahrener Kolleginnen und Kollegen, ab Woche vier eigene Ziele.\nBordkarte · Onboarding\nADS 030\nT01\nTag 1 · Check-in\nT30\nTag 30 · Eigene Ziele\nFortschritt 40 %noch 18 Tage\nVorteile\nWas du bei uns bekommst.\nWir schätzen dich wert. Nicht nur mit Worten, sondern mit Taten.\n- Entwicklung Weiterentwicklung, die zählt 1:1-Coachings, Lernvideos, individuelle Kurse oder der Besuch von Fachmessen: Wir bringen dich deinen persönlichen Zielen näher und unterstützen dich, wo wir können.\n- MacBook & 4K-Bildschirm Apple MacBook, 4K-Monitor, Magic Mouse und Keyboard, bereit ab deinem ersten Tag.\n- Hansefit Über unsere Partnerschaft mit Hansefit tust du etwas für deine Fitness und Gesundheit.\n- Flexible Zeiten & Homeoffice Wir vertrauen dir. Flexible Arbeitszeiten und Homeoffice-Tage machen effizientes Arbeiten möglich.\n- Open Office mit Rückzugsorten Heller Arbeitsplatz für dich, Rückzugsräume für konzentrierte Arbeit und freie Parkplätze direkt am Haus.\nAußerdem\n- AugenhöheAlle arbeiten eigenverantwortlich\n- Deine Ideen zählenVorschläge aus dem Team setzen wir um\n- Lerne von ExpertenMarketing, Vertrieb, Media Buying, Branding\n- Ein Team, das trägtWir ziehen an einem Strang\n- Jung & dynamischØ 26 Jahre im Team\n- Teil von etwas GroßemWachstum seit 2021\nWerte & Kultur\nMehr als nur Worte.\nUnsere Werte sind kein Aushängeschild, sondern gelebter Alltag. Sie bestimmen, wie wir arbeiten, entscheiden und miteinander umgehen.\n- #1 Unbestechliche Loyalität. [ʊnbəˈʃtɛçlɪçə lojaliˈtɛːt] In guten wie in schwierigen Zeiten stehen wir zueinander und halten als Team zusammen.\n- #2 Fundamentale Ehrlichkeit. [fʊndamɛnˈtaːlə ˈeːɐ̯lɪçkaɪ̯t] Der Grundstein jeder Beziehung. Deshalb gehen wir offen und ehrlich miteinander um.\n- #3 Glasklare Transparenz. [ˈɡlaːsˌklaːɐ̯ tʁanspaˈʁɛnt͡s] Durch offene Kommunikation im Team arbeiten wir gemeinsam an unserer Mission.\n- #4 Wegweisende Innovation. [ˈveːkˌvaɪ̯zn̩də ɪnovaˈt͡si̯oːn] Die Hauptsäule unserer Firma. Weiterentwicklung steht bei uns in allen Bereichen an erster Stelle.\n- #5 Ansteckende Begeisterung. [ˈanˌʃtɛkn̩də bəˈɡaɪ̯stəʁʊŋ] Das Wertvollste, was jeder Mensch hat, ist seine Zeit. Deshalb sind wir aus voller Überzeugung hier.\n- #6 Erfolgsorientierte Mission. [ɛɐ̯ˈfɔlksʔoʁi̯ɛnˌtiːɐ̯tə mɪˈsi̯oːn] Jeder Aufgabe, die wir annehmen, wollen wir mit den besten Lösungen und Ergebnissen gerecht werden.\n- #7 Eigene Verantwortung. [ˈaɪ̯ɡənə fɛɐ̯ˈʔantvɔʁtʊŋ] Wir treffen lösungsorientiert Entscheidungen, lernen aus Fehlern und übernehmen Verantwortung.\nUnser Team\nAdstark, durch die Augen des Teams.\n- „Bei Adstark wird jede Idee respektiert, weil alle ein offenes Ohr für neue und kreative Ansätze haben.“ Katharina BöhnkeDuale Studentin, Marketing Management\n- „Hier bekommt jeder die Chance, die er verdient. Mit genügend Motivation kannst du alles schaffen.“ Maximilian LutzKey-Account Manager\n- „Ich mag besonders die Atmosphäre und dass jede Arbeit wertgeschätzt wird. Man kommt gern und geht mit einem guten Gefühl nach Hause.“ Veronica MaggioreKey-Account Managerin\n- „Jeder Tag ist einzigartig, weil wir uns im Team gegenseitig motivieren.“ Nadja TomazicCreative Designerin\nUnser Office\nDas schönste Office Freiburgs.\n- Adresse\n  Etzmattenstraße 40, Freiburg-Tiengen\n- Fläche\n  400 m² mit Lounge und Rückzugsorten\n- Anreise\n  Freie Parkplätze direkt am Haus\n- Ausstattung\n  MacBook, 4K-Bildschirm, Apple-Tech vom Feinsten\nJetzt bewerben\nFinde die Stelle, die zu dir passt.\n8 offene Stellen · Freiburg\nWir suchen Macherinnen und Macher.\nNichts Passendes dabei, aber du siehst dich trotzdem bei uns? Dann ergreif die Initiative, in nur 60 Sekunden.\nSo läuft deine Bewerbung\nIn drei Schritten ins Team.\n- 01 Kurze Fragen beantworten Ein paar Klicks, in unter einer Minute erledigt. Ohne Lebenslauf, ohne Anschreiben, ohne lange Formulare.\n- 02 Kennenlernen Passt es, melden wir uns für ein kurzes Gespräch, am Telefon oder bei uns vor Ort. Du bekommst Einblick in Job, Team und Alltag.\n- 03 Start & Onboarding Passt es für beide Seiten, klären wir die letzten Details, schicken dir alles zum Unterschreiben und planen deinen Start.\nJasmin Weindler\nAnsprechpartnerin für Recruiting und Personal\nFAQ\nFragen zur Bewerbung.\n- An Jasmin Weindler, unsere Ansprechpartnerin für Recruiting und Personal. Wenn du schon mit jemand anderem aus dem Team in Kontakt warst, kannst du dich auch direkt an diese Person wenden. Wichtig ist, dass wir ins Gespräch kommen.\n- Nein. Für den ersten Schritt reichen ein paar kurze Fragen, das dauert unter einer Minute. Alles Weitere klären wir im Gespräch.\n- Dein Persönlichkeitstyp hilft uns zu verstehen, ob die Stelle zu dir passt und wie du mit deinen Eigenschaften unser Team bereicherst.\n- Ja, natürlich. Wenn du keine passende Stelle findest, aber überzeugt bist, dass du etwas beitragen kannst, bewirb dich und nenn uns den Bereich, der dich besonders interessiert.\n- In unserem Büro in der Etzmattenstraße 40 in Freiburg, auf rund 400 Quadratmetern mit Lounge, Rückzugsorten und freien Parkplätzen.",
+      "truncated": false
+    },
+    {
+      "id": "Q4",
+      "url": "https://adstark.de/leistungen/karriereseite",
+      "title": "Erlebnis-Karriereseite",
+      "text": "Wo Marke zum Erlebnis wird. Und Bewerbungen zur Selbstverständlichkeit.\nFür wachstumsorientierte Mittelständler, die im Recruiting nichts mehr dem Zufall überlassen wollen. Die Erlebnis-Karriereseite™ verbindet Markenstrategie mit Psychologie, Design und Recruiting-Erfahrung.\nFür Unternehmen, die die besten Fachkräfte gewinnen wollen. Menschen, die wirklich passen, Verantwortung übernehmen und das Wachstum spürbar vorantreiben.\nBei einem neuen Produkt fragen Sie selbstverständlich: Wer ist unser Wunschkunde, wie erreichen wir ihn? Bei neuen Mitarbeitenden passiert das kaum. Dabei liegt genau hier der Schlüssel: Warum wechseln Fachkräfte überhaupt?\nViele Karriereseiten wirken wie Pflichtübungen. Texte ohne Konzept, Bilder ohne Emotion. Das Ergebnis: wenig Resonanz und kaum passende Bewerbungen. Wir gehen einen anderen Weg, denn Menschen entscheiden emotional, rational und wertebasiert.\nVorher vs. Nachher\n- Konversionsrate\n- Ø 397 %\n- vorher Ø 100 %\n- Verweildauer\n- Ø 3:10 Min.\n- vorher Ø 0:54 Sek.\n- Bewerbungen\n- Ø 3,4x\n- vorher Ø 1,3x\nDurchschnittswerte vor und nach dem Relaunch einer Karriereseite.\nDie Bausteine der Erlebnis-Karriereseite™.\nDie Erlebnis-Karriereseite™ führt Bewerbende emotional hinein, schafft Klarheit und Sicherheit und macht eine Bewerbung in wenigen Schritten möglich.\n- Der erste Eindruck entscheidet\n- In den ersten Sekunden entscheidet sich, ob ein Bewerber weiterscrollt. Eine klare Überschrift, ein authentisches Bild und ein aufgeräumtes Layout schaffen Orientierung und Vertrauen.\n- Die wichtigsten Stellen im Fokus\n- Relevante Positionen zuerst, nicht irgendwo versteckt. Deshalb stehen drei bis fünf Kernstellen direkt sichtbar auf der Startseite.\n- Eigene Jobseite pro Stelle\n- Jede Stelle als klare Mini-Landingpage: Einstiegsbild, Vorteile, Aufgaben in verständlicher Sprache, Team-Stimmen und Schnellbewerbung.\n- Team-Stimmen und kurze Interviews\n- Menschen vertrauen Menschen. Kurzinterviews und ehrliche Einblicke, ohne Skript und ohne Inszenierung.\n- Die richtige Architektur\n- Startseite, eigene Jobseiten und ein Schnell-Bewerbungsprozess, der ohne Umwege erreichbar ist. Weniger Abbrüche durch klare Führung.\n- Visuelle Einblicke\n- Authentische Eindrücke statt Stockfotos: Team, Räumlichkeiten, Arbeitsabläufe und Standort.\n- Vorteile und Entwicklung\n- Benefits und Karrierewege klar und konkret, vom Arbeitsalltag bis zur Weiterbildung.\n- Einwände auflösen\n- Typische Fragen direkt auf der Seite beantworten. So sinken Unsicherheiten, und die Bereitschaft zur Bewerbung steigt.\n- Social Proof und Auszeichnungen\n- Vertrauen durch Reputation: Kununu, Great Place to Work, IHK-Zertifizierungen oder Presseartikel.\nSchnell-Bewerbungsprozess.\nMehr Bewerbungen aus Handwerk, Technik und gewerblichen Berufen.\nKeine Registrierung. Keine PDF-Lebensläufe. Keine komplizierten Formulare. Ein Bewerbungsweg, der nicht bremst, sondern schnell in Kontakt bringt.\nbis 365 %\nSteigerung der Bewerbungsquote\n70 %+\nder Bewerbungen kommen vom Smartphone. Deshalb mobile-first: klare Lesbarkeit, kurze Klickwege, daumenfreundlich.\nWussten Sie?\nDie meisten Bewerber sehen Ihre Anzeige unterwegs und haben ihren Lebenslauf nicht griffbereit. Wird er erst nach dem ersten Kontakt abgefragt, sinkt die Hürde deutlich und mehr Kandidaten schließen die Bewerbung ab.\n- SEO-optimiert für regionale Sichtbarkeit\n- Strukturierte Inhalte, auffindbar genau dort, wo Bewerber suchen.\n- Strukturiert für KI-Suche\n- Inhalte und FAQ-Blöcke so aufgebaut, dass KI-Antworten wie ChatGPT Ihre Seite empfehlen.\n- Technisch sicher und DSGVO-konform\n- Hosting in der EU und verschlüsselte Formulare.\nDrei Betriebe. Drei Ergebnisse.\nPräzisionsmechanik · Offenburg\n3x CNC-Fräser in 6 Wochen\nGreiner GmbH Präzisionsfertigung\n- Ausgangslage\n- Hoher Auftragseingang, aber über klassische Kanäle kamen nur wenige und meist unpassende Bewerbungen. Eine moderne, authentische Arbeitgeberpräsenz fehlte.\n- Mit der Erlebnis-Karriereseite™\n- Eine Erlebnis-Karriereseite™ auf Premium-Niveau mit professionellen Fotos, echten Mitarbeiterstimmen und Einblicken direkt aus der Produktion.\nSteuerberatung und Wirtschaftsprüfung\n1x Steuerberater in 7 Wochen\nGötz.Grimm.Denk Wirtschaftsprüfer.Steuerberater GmbH & Co. KG\n- Ausgangslage\n- Hohe fachliche Kompetenz und starker Teamgeist, aber die alte Online-Präsenz zeigte davon nichts. Es fehlten Einblicke in den Arbeitsalltag und ein klares Arbeitgeberprofil.\n- Mit der Erlebnis-Karriereseite™\n- Hochwertiges Design, authentische Team-Einblicke und ein moderner Bewerbungsprozess. Kurz nach dem Launch kam ein neuer Steuerberater ins Team.\nDach- und Fassadentechnik\nKarriereseite + 3 Fachkräfte in den ersten 4 Wochen\nSW-Dach GmbH\n- Ausgangslage\n- Starkes Wachstum, aber ein veralteter Auftritt mit wenig Einblick in den echten Arbeitsalltag. Interesse ging oft nicht in Bewerbungen über.\n- Mit der Erlebnis-Karriereseite™\n- Team- und Alltagseinblicke, eine klare Struktur und ein mobiler, unkomplizierter Bewerbungsweg. Ohne Umwege, ohne Hürden.\nSo läuft die Zusammenarbeit.\nIhr Zeitaufwand: 2 Stunden\nLive in rund 4 Wochen\n- 01Kostenlose BeratungIn 20 Minuten sehen Sie, wo Bewerber abspringen und was sofort wirkt.\n- 02Kick-off60 Minuten Onboarding, danach läuft alles strukturiert und schnell.\n- 03SWOT-AnalyseWir analysieren Ihre Arbeitgebermarke: Stärken, Schwächen, Chancen, Risiken.\n- 04KonzeptionStruktur, Inhalte, Kultur und Bewerberführung, komplett auf Ihre Stellen ausgerichtet.\n- 05TextUnser Copywriting-Team schreibt Texte, die Bewerber für Sie gewinnen.\n- 06DesignModern, mobil optimiert und auf maximalen Bewerbungseingang ausgelegt.\n- 07Ihre Erlebnis-Karriereseite™Übergabe in unter 30 Tagen.\nFAQ\nWas Sie wissen wollen.\nErsetzt die Karriereseite meine Website?+\n- Nein. Sie ergänzt Ihre Website und wird dort verlinkt, auf Wunsch unter Ihrer eigenen Domain.\nWas kostet eine neue Stelle auf der Seite?+\n- Nichts. Jede neue Ausschreibung übernehmen wir, optimieren sie und binden sie mit eigener Landingpage ein.\nWoher kommen Bilder und Videos?+\n- Am besten aus Ihrem echten Arbeitsalltag. Auf Wunsch übernimmt unser Videoteam die Produktion vor Ort.",
+      "truncated": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "Adstark® hat eine Datenbank mit 270.000 Kandidaten und einem DataPool mit 26 Mio. Metadaten.",
+      "quote": "Mit unserem DataPool aus 26 Mio. Metadaten und 270.000 Kandidaten in der Adstark® DataBase erreichen wir genau die Menschen, die zu Ihrem Betrieb passen. Auch die, die gerade nicht suchen.",
+      "source_id": "Q2",
+      "source_url": "https://adstark.de/ueber-uns",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F2",
+      "statement": "Adstark® bietet ein Bewerbermanagement-System (BMS) an, das vorgeprüfte Bewerbungen direkt in das System der Kunden überträgt.",
+      "quote": "Vorgeprüfte Bewerbungen landen per Schnittstelle direkt in Ihrem Bewerbermanagement. Ihr Team arbeitet weiter wie gewohnt.",
+      "source_id": "Q1",
+      "source_url": "https://adstark.de/",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F3",
+      "statement": "Adstark® hat seit 2021 über 5.000 Besetzungen durchgeführt und unterstützt Unternehmen aus Handwerk, Industrie und Pflege.",
+      "quote": "Unser DataPool ist eine Sammlung aggregierter Meta-Daten. Muster und Cluster aus rund 26 Mio. Metadaten, keine personenbezogenen Daten.",
+      "source_id": "Q1",
+      "source_url": "https://adstark.de/",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F4",
+      "statement": "Adstark® bietet eine Erlebnis-Karriereseite™ an, die Bewerbungen durch emotionale und rationale Argumente erhöht.",
+      "quote": "Die Erlebnis-Karriereseite™ führt Bewerbende emotional hinein, schafft Klarheit und Sicherheit und macht eine Bewerbung in wenigen Schritten möglich.",
+      "source_id": "Q4",
+      "source_url": "https://adstark.de/leistungen/karriereseite",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F5",
+      "statement": "Adstark® hat 8 offene Stellen im Bereich Vertrieb, Recruiting & Kundenbetreuung, Kreation und IT & Daten.",
+      "quote": "Vier Bereiche, acht Stellen",
+      "source_id": "Q3",
+      "source_url": "https://adstark.de/karriere",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F6",
+      "statement": "Adstark® hat eine Mindestlaufzeit von 30 Tagen für ihre Kampagnen und ist danach monatlich kündbar.",
+      "quote": "Wir starten mit einer Mindestlaufzeit von 30 Tagen und sind danach monatlich kündbar. Sie gehen kein Jahresrisiko ein.",
+      "source_id": "Q1",
+      "source_url": "https://adstark.de/",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F7",
+      "statement": "Adstark® bietet eine technologiebasierte Recruiting-Methode an, die nur einen Drittel der Kosten eines Headhunters kostet.",
+      "quote": "Mit Tech-enabled Recruiting verbinden wir datenbasierte Ansprache über digitale Medien mit gezieltem Recruiting, bis zur Einstellung. Weil unsere Abläufe präziser und schlanker sind, kostet Sie eine Besetzung nur rund ein Drittel dessen, was ein Headhunter berechnet.",
+      "source_id": "Q1",
+      "source_url": "https://adstark.de/",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F8",
+      "statement": "Adstark® hat 2025 begonnen, jede Bewerbung strukturiert zu erfassen und mit Kandidaten abzugeleicht.",
+      "quote": "Beginn der Adstark® DataBase Wir beginnen, jede Bewerbung strukturiert zu erfassen. Neue Stellen gleichen wir seitdem zuerst mit Kandidaten ab, die schon mit uns in Kontakt waren.",
+      "source_id": "Q2",
+      "source_url": "https://adstark.de/ueber-uns",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "S1",
+      "statement": "DataPilot bietet eine Plattform, die Daten aus CRM, ERP und Webshop in einem Dashboard zusammenführt.",
+      "quote": "DataPilot bietet eine Plattform, die Daten aus CRM, ERP und Webshop in einem Dashboard zusammenführt.",
+      "source_id": "config",
+      "source_url": "config:sales",
+      "origin": "sender",
+      "quote_verified": true
+    },
+    {
+      "id": "S2",
+      "statement": "DataPilot ist in der Regel innerhalb von zwei Wochen eingerichtet.",
+      "quote": "DataPilot ist in der Regel innerhalb von zwei Wochen eingerichtet.",
+      "source_id": "config",
+      "source_url": "config:sales",
+      "origin": "sender",
+      "quote_verified": true
+    },
+    {
+      "id": "S3",
+      "statement": "DataPilot hostet alle Daten in Rechenzentren in Deutschland.",
+      "quote": "DataPilot hostet alle Daten in Rechenzentren in Deutschland.",
+      "source_id": "config",
+      "source_url": "config:sales",
+      "origin": "sender",
+      "quote_verified": true
+    }
+  ],
+  "rejected_facts": [],
+  "drafts": [
+    {
+      "subject": "Einladung zu einem Kennenlerngespräch über Recruiting-Lösungen",
+      "claims": [
+        {
+          "text": "Guten Tag, ich bin Alex Berger von DataPilot GmbH.",
+          "kind": "greeting",
+          "fact_ids": []
+        },
+        {
+          "text": "Adstark® hat eine umfangreiche Datenbank mit 270.000 Kandidaten und einem DataPool aus 26 Mio. Metadaten, die genau die richtigen Bewerber für Ihr Unternehmen finden kann.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F1"
+          ]
+        },
+        {
+          "text": "Mit unserem technologiebasierten Recruiting-Verfahren kostet eine Besetzung nur etwa ein Drittel des Preises eines Headhunters und wir bieten eine monatlich kündbare Mindestlaufzeit von 30 Tagen an.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F7",
+            "F6"
+          ]
+        },
+        {
+          "text": "Ich würde mich freuen, Ihnen unsere Lösungen in einem kurzen Gespräch vorzustellen und Ihre Fragen zu beantworten. Wann passt es Ihnen?",
+          "kind": "call_to_action",
+          "fact_ids": []
+        },
+        {
+          "text": "Beste Grüße,\nAlex Berger",
+          "kind": "greeting",
+          "fact_ids": []
+        }
+      ],
+      "round": 1,
+      "lint": []
+    },
+    {
+      "subject": "Einladung zu einem Kennenlerngespräch über Recruiting-Lösungen",
+      "claims": [
+        {
+          "text": "Guten Tag, ich bin Alex Berger von der DataPilot GmbH.",
+          "kind": "greeting",
+          "fact_ids": []
+        },
+        {
+          "text": "Adstark® verfügt über eine Datenbank mit 270.000 Kandidaten und einem DataPool aus 26 Mio. Metadaten.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F1"
+          ]
+        },
+        {
+          "text": "Mit Adstark®'s technologiebasiertem Recruiting-Verfahren kostet eine Besetzung nur etwa ein Drittel des Preises eines Headhunters, und es gibt eine monatlich kündbare Mindestlaufzeit von 30 Tagen.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F7",
+            "F6"
+          ]
+        },
+        {
+          "text": "Ich würde mich freuen, Ihnen unsere Lösungen in einem kurzen Gespräch vorzustellen und Ihre Fragen zu beantworten. Wann passt es Ihnen?",
+          "kind": "call_to_action",
+          "fact_ids": []
+        },
+        {
+          "text": "Mit freundlichen Grüßen,",
+          "kind": "greeting",
+          "fact_ids": []
+        }
+      ],
+      "round": 2,
+      "lint": []
+    }
+  ],
+  "reviews": [
+    {
+      "round": 1,
+      "verdicts": [
+        {
+          "claim_index": 0,
+          "status": "violation",
+          "reason": "Der Satz 'Guten Tag, ich bin Alex Berger von DataPilot GmbH.' entspricht der Ton-Vorgabe der Sie-Form nicht, da hier die erste Person und kein Titel verwendet wird. Es enthält jedoch keine unbelegte Tatsachenbehauptung.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 1,
+          "status": "unsupported",
+          "reason": "Der Satz enthält eine Tatsachenbehauptung, dass Adstark® Datenbanken mit 270.000 Kandidaten und einem DataPool aus 26 Mio. Metadaten besitzt, was im Beleg bestätigt wird. Allerdings ist die Behauptung 'die genau die richtigen Bewerber für Ihr Unternehmen finden kann' eine Bewertung oder Wertung, die nicht wörtlich im Beleg zu finden ist und daher unbelegt bleibt.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 2,
+          "status": "supported",
+          "reason": "Der Satz enthält zwei Hauptbehauptungen: die Kostenreduzierung auf ein Drittel des Preises eines Headhunters und eine monatlich kündbare Mindestlaufzeit von 30 Tagen. Beide Behauptungen sind in den Belegen wörtlich oder sinngemäß bestätigt.\n\n- Die erste Hälfte des Satzes 'Mit unserem technologiebasierten Recruiting-Verfahren kostet eine Besetzung nur etwa ein Drittel des Preises eines Headhunters' ist im Beleg [F7] wörtlich und sinngemäß bestätigt: 'Weil unsere Abläufe präziser und schlanker sind, kostet Sie eine Besetzung nur rund ein Drittel dessen, was ein Headhunter berechnet.'\n\n- Die zweite Hälfte des Satzes 'und wir bieten eine monatlich kündbare Mindestlaufzeit von 30 Tagen an' ist im Beleg [F6] wörtlich bestätigt: 'Wir starten mit einer Mindestlaufzeit von 30 Tagen und sind danach monatlich kündbar.'\n\nEs gibt keine unzulässigen Wertungen oder Verstärkungen, die gegen die Regeln verstößen.\n\nDer Satz ist daher vollständig gedeckt und regelkonform.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 3,
+          "status": "supported",
+          "reason": "Der Satz 'Ich würde mich freuen, Ihnen unsere Lösungen in einem kurzen Gespräch vorzustellen und Ihre Fragen zu beantworten. Wann passt es Ihnen?' entspricht der Ton-Vorgabe (Sie-Form, direkt und freundlich). Er enthält keine unbelegten Tatsachenbehauptungen über den Empfänger oder die Firma Adstark®.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 4,
+          "status": "violation",
+          "reason": "Der Satz 'Beste Grüße, Alex Berger' entspricht nicht der Vorgabe der Sie-Form und ist zu informell für eine geschäftliche Korrespondenz.",
+          "checked_by": "llm"
+        }
+      ],
+      "draft_issues": []
+    },
+    {
+      "round": 2,
+      "verdicts": [
+        {
+          "claim_index": 0,
+          "status": "supported",
+          "reason": "Der Satz 'Guten Tag, ich bin Alex Berger von der DataPilot GmbH.' entspricht der Ton-Vorgabe in Sie-Form und enthält keine unbelegten Tatsachenbehauptungen über den Empfänger oder die Firma Adstark®. Es handelt sich um eine einfache Vorstellung des Absenders.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 1,
+          "status": "supported",
+          "reason": "Der Satz entspricht direkt dem wörtlichen Zitat aus der Quelle und enthält alle spezifischen Daten wie '270.000 Kandidaten' und '26 Mio. Metadaten'. Die Reihenfolge der Informationen wurde leicht angepasst, passt aber dennoch sinngemäß zur Quelle.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 2,
+          "status": "supported",
+          "reason": "Der Satz enthält zwei Hauptbehauptungen: die Kostenreduzierung auf ein Drittel des Preises eines Headhunters und eine monatlich kündbare Mindestlaufzeit von 30 Tagen. Beide Behauptungen sind im Beleg wörtlich oder sinngemäß enthalten.\n\n- Die erste Hälfte des Satzes 'Mit Adstark®'s technologiebasiertem Recruiting-Verfahren kostet eine Besetzung nur etwa ein Drittel des Preises eines Headhunters' ist im Beleg wörtlich oder sinngemäß enthalten: 'Weil unsere Abläufe präziser und schlanker sind, kostet Sie eine Besetzung nur rund ein Drittel dessen, was ein Headhunter berechnet.'\n\n- Die zweite Hälfte des Satzes 'und es gibt eine monatlich kündbare Mindestlaufzeit von 30 Tagen' ist ebenfalls im Beleg wörtlich oder sinngemäß enthalten: 'Wir starten mit einer Mindestlaufzeit von 30 Tagen und sind danach monatlich kündbar.'\n\nDa beide Teile des Satzes durch die Belege gedeckt sind, wird der Satz supported sein.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 3,
+          "status": "supported",
+          "reason": "In einer früheren Runde unverändert freigegeben.",
+          "checked_by": "code"
+        },
+        {
+          "claim_index": 4,
+          "status": "supported",
+          "reason": "Der Satz 'Mit freundlichen Grüßen,' entspricht der Vorgabe der Sie-Form und ist eine allgemein akzeptierte Grußformel ohne neue Behauptungen oder unbelegte Aussagen.",
+          "checked_by": "llm"
+        }
+      ],
+      "draft_issues": []
+    }
+  ]
+}

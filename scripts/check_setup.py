@@ -1,0 +1,68 @@
+"""Prüft Schritt 1: Konfigurationen laden, Modelle validieren, optional API-Verbindung.
+
+Aufruf:
+    .venv/bin/python scripts/check_setup.py          # ohne API-Aufruf
+    .venv/bin/python scripts/check_setup.py --api    # zusätzlich ein Test-Call
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+from pydantic import BaseModel  # noqa: E402
+
+from core.config import list_configs, load_config  # noqa: E402
+from core.models import ClaimCheckOutput, Claim, Draft, DraftOutput, ResearchOutput  # noqa: E402
+
+
+def check_configs() -> None:
+    names = list_configs()
+    assert {"sales", "recruiting"} <= set(names), names
+    for name in names:
+        cfg = load_config(name)
+        for field in cfg.inputs:
+            if field.example_file:
+                assert (ROOT / field.example_file).exists(), f"{name}: fehlt {field.example_file}"
+        print(f"  ✓ {name:<11} {len(cfg.inputs)} Eingabefeld(er), {len(cfg.sender.facts)} Absender-Fakten")
+
+
+def check_models() -> None:
+    # Die Output-Schemas müssen sich in JSON-Schema übersetzen lassen (für Structured Outputs).
+    for schema in (ResearchOutput, DraftOutput, ClaimCheckOutput):
+        schema.model_json_schema()
+    draft = Draft(
+        round=1,
+        subject="Test",
+        claims=[
+            Claim(text="Hallo Frau Feldmann,", kind="greeting", fact_ids=[]),
+            Claim(text="Sie haben 40 Cron-Jobs nach Airflow migriert.", kind="fact_based", fact_ids=["F1"]),
+        ],
+    )
+    assert draft.word_count == 10, draft.word_count
+    print("  ✓ Datenmodelle und JSON-Schemas")
+
+
+class Ping(BaseModel):
+    answer: str
+
+
+def check_api() -> None:
+    from core.llm import describe, structured_call
+
+    out = structured_call("Antworte knapp.", "Sag 'ok'.", Ping, effort="low")
+    print(f"  ✓ Modell erreichbar ({describe()}): {out.answer!r}")
+
+
+if __name__ == "__main__":
+    print("Konfigurationen:")
+    check_configs()
+    print("Modelle:")
+    check_models()
+    if "--api" in sys.argv:
+        print("API:")
+        check_api()
+    print("Setup OK.")

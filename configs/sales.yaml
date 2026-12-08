@@ -1,0 +1,44 @@
+# Anwendungsfall: Sales-Erstansprache
+# Input: Firmen-URL -> Recherche auf der Website -> belegte Erstnachricht
+
+name: sales
+label: "Sales – Erstansprache"
+description: "Personalisierte Erstnachricht an eine Zielfirma, nur aus belegten Fakten ihrer Website."
+
+inputs:
+  - name: company_url
+    label: "Firmen-URL"
+    kind: url
+    help: "Startseite der Zielfirma, z. B. https://www.beispiel.de"
+
+# Fiktiver Absender. Diese Fakten gelten als belegt (Quelle: Konfiguration).
+sender:
+  name: "Alex Berger"
+  role: "Account Executive"
+  organization: "DataPilot GmbH (fiktiv)"
+  facts:
+    - statement: "DataPilot bietet eine Plattform, die Daten aus CRM, ERP und Webshop in einem Dashboard zusammenführt."
+    - statement: "DataPilot ist in der Regel innerhalb von zwei Wochen eingerichtet."
+    - statement: "DataPilot hostet alle Daten in Rechenzentren in Deutschland."
+
+recipient: "Geschäftsführung oder Leitung Vertrieb/Daten der Zielfirma"
+goal: "Ein 20-minütiges Kennenlerngespräch vereinbaren."
+tone: "Sie-Form. Direkt, freundlich, kein Marketing-Sprech, keine Superlative."
+language: de
+max_words: 120
+
+fact_focus:
+  - "Produkte und Zielgruppen"
+  - "Aktuelle News, Launches, Expansion"
+  - "Wachstum: Standorte, offene Stellen, Teamgröße"
+  - "Genannte Technologien oder Partner"
+min_facts: 3
+max_facts: 12
+
+forbidden:
+  - "Preisangaben oder Rabatte"
+  - "Aussagen über Wettbewerber"
+  - "Behauptungen über interne Probleme der Zielfirma, die nicht belegt sind"
+  - "Garantierte Ergebnisse (z. B. '30 % mehr Umsatz')"
+
+max_revision_rounds: 2

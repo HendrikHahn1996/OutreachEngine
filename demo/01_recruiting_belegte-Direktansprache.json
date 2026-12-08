@@ -1,0 +1,381 @@
+{
+  "config_name": "recruiting",
+  "inputs": {
+    "job_description": "# Senior Data Engineer (m/w/d) – Nordlicht Logistik GmbH (fiktiv)\n\n**Standort:** Hamburg, hybrid (2 Tage pro Woche im Büro)\n**Gehaltsband:** 75.000 – 90.000 € brutto jährlich\n\n## Über uns\nNordlicht Logistik organisiert Lkw-Transporte für über 400 mittelständische Händler in Norddeutschland. Unser Data-Team besteht aktuell aus fünf Personen und baut gerade eine neue Datenplattform auf.\n\n## Deine Aufgaben\n- Du baust Datenpipelines, die Telematikdaten aus rund 1.200 Fahrzeugen in Echtzeit verarbeiten.\n- Du migrierst unsere bestehenden Batch-Jobs von Cron-Skripten auf Apache Airflow.\n- Du entwickelst gemeinsam mit dem Disposition-Team ein Modell zur Prognose von Ankunftszeiten.\n\n## Das bringst du mit\n- Mindestens 4 Jahre Erfahrung im Data Engineering\n- Sehr gute Kenntnisse in Python und SQL\n- Erfahrung mit Streaming-Technologien wie Kafka\n- Erfahrung mit Cloud-Plattformen, idealerweise AWS\n\n## Das bieten wir\n- 30 Urlaubstage\n- Jährliches Weiterbildungsbudget von 2.000 €\n- Deutschlandticket als Jobticket\n",
+    "candidate_profile": "# Kandidatenprofil (fiktive Person)\n\n**Name:** Mira Feldmann\n**Aktuelle Position:** Data Engineer bei FreshCart Online GmbH (fiktiv), Bremen, seit 2021\n\n## Berufserfahrung\n- **2021 – heute, FreshCart Online GmbH:** Aufbau einer Kafka-basierten Streaming-Pipeline für Bestellereignisse (ca. 50.000 Events pro Minute). Migration von 40 Cron-Jobs nach Apache Airflow.\n- **2019 – 2021, Hanse Analytics (fiktiv):** Junior Data Engineer, ETL-Strecken in Python und PostgreSQL für Kunden aus dem Einzelhandel.\n\n## Skills\nPython, SQL, Apache Kafka, Apache Airflow, AWS (S3, Glue, Kinesis), dbt, Docker\n\n## Weiterbildung\n- AWS Certified Data Engineer – Associate (2024)\n\n## Sonstiges\nHält auf dem lokalen Data-Meetup in Bremen regelmäßig Vorträge über Datenqualität in Streaming-Pipelines.\n"
+  },
+  "model": "ollama:qwen2.5:14b",
+  "started_at": "2026-12-08T10:35:43.518502Z",
+  "duration_s": 205.18496675000097,
+  "sources": [
+    {
+      "id": "Q1",
+      "url": "input:job_description",
+      "title": "Stellenbeschreibung",
+      "text": "# Senior Data Engineer (m/w/d) – Nordlicht Logistik GmbH (fiktiv)\n\n**Standort:** Hamburg, hybrid (2 Tage pro Woche im Büro)\n**Gehaltsband:** 75.000 – 90.000 € brutto jährlich\n\n## Über uns\nNordlicht Logistik organisiert Lkw-Transporte für über 400 mittelständische Händler in Norddeutschland. Unser Data-Team besteht aktuell aus fünf Personen und baut gerade eine neue Datenplattform auf.\n\n## Deine Aufgaben\n- Du baust Datenpipelines, die Telematikdaten aus rund 1.200 Fahrzeugen in Echtzeit verarbeiten.\n- Du migrierst unsere bestehenden Batch-Jobs von Cron-Skripten auf Apache Airflow.\n- Du entwickelst gemeinsam mit dem Disposition-Team ein Modell zur Prognose von Ankunftszeiten.\n\n## Das bringst du mit\n- Mindestens 4 Jahre Erfahrung im Data Engineering\n- Sehr gute Kenntnisse in Python und SQL\n- Erfahrung mit Streaming-Technologien wie Kafka\n- Erfahrung mit Cloud-Plattformen, idealerweise AWS\n\n## Das bieten wir\n- 30 Urlaubstage\n- Jährliches Weiterbildungsbudget von 2.000 €\n- Deutschlandticket als Jobticket",
+      "truncated": false
+    },
+    {
+      "id": "Q2",
+      "url": "input:candidate_profile",
+      "title": "Kandidatenprofil (fiktiv)",
+      "text": "# Kandidatenprofil (fiktive Person)\n\n**Name:** Mira Feldmann\n**Aktuelle Position:** Data Engineer bei FreshCart Online GmbH (fiktiv), Bremen, seit 2021\n\n## Berufserfahrung\n- **2021 – heute, FreshCart Online GmbH:** Aufbau einer Kafka-basierten Streaming-Pipeline für Bestellereignisse (ca. 50.000 Events pro Minute). Migration von 40 Cron-Jobs nach Apache Airflow.\n- **2019 – 2021, Hanse Analytics (fiktiv):** Junior Data Engineer, ETL-Strecken in Python und PostgreSQL für Kunden aus dem Einzelhandel.\n\n## Skills\nPython, SQL, Apache Kafka, Apache Airflow, AWS (S3, Glue, Kinesis), dbt, Docker\n\n## Weiterbildung\n- AWS Certified Data Engineer – Associate (2024)\n\n## Sonstiges\nHält auf dem lokalen Data-Meetup in Bremen regelmäßig Vorträge über Datenqualität in Streaming-Pipelines.",
+      "truncated": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "Die Stelle ist als Senior Data Engineer bei Nordlicht Logistik GmbH in Hamburg ausgeschrieben.",
+      "quote": "Senior Data Engineer (m/w/d) – Nordlicht Logistik GmbH",
+      "source_id": "Q1",
+      "source_url": "input:job_description",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F2",
+      "statement": "Der Arbeitsmodus ist hybrid mit 2 Tagen pro Woche im Büro.",
+      "quote": "hybrid (2 Tage pro Woche im Büro)",
+      "source_id": "Q1",
+      "source_url": "input:job_description",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F3",
+      "statement": "Das Gehaltsband beträgt 75.000 – 90.000 € brutto jährlich.",
+      "quote": "Gehaltsband: 75.000 – 90.000 € brutto jährlich",
+      "source_id": "Q1",
+      "source_url": "input:job_description",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F4",
+      "statement": "Mira Feldmann hat Erfahrung mit der Aufbau einer Kafka-basierten Streaming-Pipeline.",
+      "quote": "Aufbau einer Kafka-basierten Streaming-Pipeline für Bestellereignisse (ca. 50.000 Events pro Minute)",
+      "source_id": "Q2",
+      "source_url": "input:candidate_profile",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F5",
+      "statement": "Mira Feldmann hat Erfahrung mit der Migration von Cron-Jobs nach Apache Airflow.",
+      "quote": "Migration von 40 Cron-Jobs nach Apache Airflow",
+      "source_id": "Q2",
+      "source_url": "input:candidate_profile",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F6",
+      "statement": "Die Stelle erfordert mindestens 4 Jahre Erfahrung im Data Engineering.",
+      "quote": "Mindestens 4 Jahre Erfahrung im Data Engineering",
+      "source_id": "Q1",
+      "source_url": "input:job_description",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F7",
+      "statement": "Mira Feldmann hat sehr gute Kenntnisse in Python und SQL.",
+      "quote": "Python, SQL, Apache Kafka, Apache Airflow, AWS (S3, Glue, Kinesis), dbt, Docker",
+      "source_id": "Q2",
+      "source_url": "input:candidate_profile",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F8",
+      "statement": "Die Stelle erfordert Erfahrung mit Streaming-Technologien wie Kafka.",
+      "quote": "Erfahrung mit Streaming-Technologien wie Kafka",
+      "source_id": "Q1",
+      "source_url": "input:job_description",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F9",
+      "statement": "Mira Feldmann hat Erfahrung mit AWS Cloud-Plattformen.",
+      "quote": "AWS (S3, Glue, Kinesis)",
+      "source_id": "Q2",
+      "source_url": "input:candidate_profile",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F10",
+      "statement": "Die Stelle erfordert Erfahrung mit Cloud-Plattformen, idealerweise AWS.",
+      "quote": "Erfahrung mit Cloud-Plattformen, idealerweise AWS",
+      "source_id": "Q1",
+      "source_url": "input:job_description",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F11",
+      "statement": "Mira Feldmann hält regelmäßig Vorträge über Datenqualität in Streaming-Pipelines auf einem lokalen Data-Meetup.",
+      "quote": "Hält auf dem lokalen Data-Meetup in Bremen regelmäßig Vorträge über Datenqualität in Streaming-Pipelines",
+      "source_id": "Q2",
+      "source_url": "input:candidate_profile",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F12",
+      "statement": "Das Unternehmen bietet 30 Urlaubstage an.",
+      "quote": "30 Urlaubstage",
+      "source_id": "Q1",
+      "source_url": "input:job_description",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F13",
+      "statement": "Das Unternehmen bietet ein jährliches Weiterbildungsbudget von 2.000 € an.",
+      "quote": "Jährliches Weiterbildungsbudget von 2.000 €",
+      "source_id": "Q1",
+      "source_url": "input:job_description",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "S1",
+      "statement": "Jana Roth ist im Recruiting-Team von Nordlicht Logistik für technische Rollen zuständig.",
+      "quote": "Jana Roth ist im Recruiting-Team von Nordlicht Logistik für technische Rollen zuständig.",
+      "source_id": "config",
+      "source_url": "config:recruiting",
+      "origin": "sender",
+      "quote_verified": true
+    }
+  ],
+  "rejected_facts": [],
+  "drafts": [
+    {
+      "subject": "Interesse an einem kurzen Telefonat zur Senior Data Engineer Position",
+      "claims": [
+        {
+          "text": "Hallo Mira, ich bin Jana Roth aus dem Recruiting-Team von Nordlicht Logistik.",
+          "kind": "greeting",
+          "fact_ids": []
+        },
+        {
+          "text": "Wir suchen einen Senior Data Engineer mit Erfahrung in Streaming-Pipelines und Apache Airflow – genau wie bei Ihnen.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "text": "Ihre Kenntnisse in Python, SQL sowie Ihre Arbeit mit AWS entsprechen unseren Anforderungen perfekt.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F7",
+            "F9"
+          ]
+        },
+        {
+          "text": "Wären Sie bereit für ein unverbindliches 15-minütiges Telefonat, um sich näher zu unterhalten?",
+          "kind": "call_to_action",
+          "fact_ids": []
+        },
+        {
+          "text": "Beste Grüße,\nJana Roth",
+          "kind": "greeting",
+          "fact_ids": []
+        }
+      ],
+      "round": 1,
+      "lint": []
+    },
+    {
+      "subject": "Interesse an einem kurzen Telefonat zur Senior Data Engineer Position",
+      "claims": [
+        {
+          "text": "Guten Tag Frau Feldmann, ich bin Jana Roth aus dem Recruiting-Team von Nordlicht Logistik.",
+          "kind": "greeting",
+          "fact_ids": []
+        },
+        {
+          "text": "Sie haben eine Kafka-basierte Streaming-Pipeline aufgebaut und 40 Cron-Jobs nach Apache Airflow migriert, was genau zu unseren Anforderungen passt.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "text": "Außerdem haben Sie sehr gute Kenntnisse in Python und SQL sowie Erfahrung mit AWS Cloud-Plattformen, was ebenfalls unseren Anforderungen entspricht.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F7",
+            "F9"
+          ]
+        },
+        {
+          "text": "Wären Sie bereit für ein unverbindliches 15-minütiges Telefonat, um sich näher zu unterhalten?",
+          "kind": "call_to_action",
+          "fact_ids": []
+        },
+        {
+          "text": "Mit freundlichen Grüßen,\nJana Roth",
+          "kind": "greeting",
+          "fact_ids": []
+        }
+      ],
+      "round": 2,
+      "lint": []
+    },
+    {
+      "subject": "Interesse an einem kurzen Telefonat zur Senior Data Engineer Position",
+      "claims": [
+        {
+          "text": "Guten Tag Frau Feldmann, ich bin Jana Roth aus dem Recruiting-Team von Nordlicht Logistik.",
+          "kind": "greeting",
+          "fact_ids": []
+        },
+        {
+          "text": "Sie haben eine Kafka-basierte Streaming-Pipeline aufgebaut und 40 Cron-Jobs nach Apache Airflow migriert.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F4",
+            "F5"
+          ]
+        },
+        {
+          "text": "Außerdem verfügen Sie über Kenntnisse in Python, SQL sowie Erfahrung mit AWS Cloud-Plattformen.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F7",
+            "F9"
+          ]
+        },
+        {
+          "text": "Wären Sie bereit für ein unverbindliches 15-minütiges Telefonat?",
+          "kind": "call_to_action",
+          "fact_ids": []
+        },
+        {
+          "text": "Mit freundlichen Grüßen,\nJana Roth",
+          "kind": "greeting",
+          "fact_ids": []
+        }
+      ],
+      "round": 3,
+      "lint": []
+    }
+  ],
+  "reviews": [
+    {
+      "round": 1,
+      "verdicts": [
+        {
+          "claim_index": 0,
+          "status": "violation",
+          "reason": "Die Anrede 'Hallo Mira' verletzt die Ton-Vorgabe der Sie-Form und ist daher unangemessen formell.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 1,
+          "status": "unsupported",
+          "reason": "Der Satz behauptet, dass Mira Erfahrung in Streaming-Pipelines und Apache Airflow hat. Die Belege zeigen nur an, dass sie eine Kafka-basierte Streaming-Pipeline aufgebaut und 40 Cron-Jobs nach Apache Airflow migriert hat. Es wird jedoch nicht ausdrücklich gesagt, dass dies ihre Erfahrungen sind oder dass sie generell in diesen Technologien erfahren ist. Daher fehlt die direkte Bestätigung für den Inhalt des Satzes.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 2,
+          "status": "unsupported",
+          "reason": "Der Satz enthält die Behauptung, dass Mira's Kenntnisse in Python und SQL sowie ihre Arbeit mit AWS unseren Anforderungen perfekt entsprechen. Die Belege bestätigen zwar, dass sie Kenntnisse in Python und SQL hat und Erfahrung mit AWS hat, aber es gibt keine spezifische Angabe, die besagt, dass dies den Anforderungen 'perfekt' entspricht. Daher ist diese Bewertung eine Verstärkung ohne wörtlichen Beleg.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 3,
+          "status": "supported",
+          "reason": "Der Satz 'Wären Sie bereit für ein unverbindliches 15-minütiges Telefonat, um sich näher zu unterhalten?' ist eine Bitte um ein Gespräch und enthält keine Tatsachenbehauptungen über den Empfänger oder die Firma. Die Anrede 'Hallo Mira' im Kontext der Nachricht sollte korrigiert werden auf 'Sehr geehrte Frau Feldmann', da die Ton-Vorgabe Sie-Form vorsieht, aber dies betrifft nicht den spezifischen Satz zur Prüfung.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 4,
+          "status": "violation",
+          "reason": "Der Satz 'Beste Grüße, Jana Roth' verwendet eine informelle Anredeform ('Beste Grüße') und keine Sie-Form wie in der Ton-Vorgabe gefordert. Es handelt sich hierbei um eine Verletzung der Ton-Vorgabe.",
+          "checked_by": "llm"
+        }
+      ],
+      "draft_issues": []
+    },
+    {
+      "round": 2,
+      "verdicts": [
+        {
+          "claim_index": 0,
+          "status": "supported",
+          "reason": "Der Satz 'Guten Tag Frau Feldmann, ich bin Jana Roth aus dem Recruiting-Team von Nordlicht Logistik.' entspricht der Ton-Vorgabe in Sie-Form und enthält keine unbelegten Tatsachenbehauptungen. Es ist eine formelle Anrede mit Vorname und Nachname sowie die Vorstellung des Absenders.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 1,
+          "status": "unsupported",
+          "reason": "Der Satz enthält zwei Tatsachen, die beide im Beleg bestätigt sind. Erstens wird der Aufbau einer Kafka-basierten Streaming-Pipeline erwähnt und zweitens die Migration von 40 Cron-Jobs nach Apache Airflow. Die Phrase 'was genau zu unseren Anforderungen passt' ist eine Bewertung, die jedoch nicht im Beleg wörtlich vorkommt und daher verboten ist.\n\n",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 2,
+          "status": "unsupported",
+          "reason": "Der Satz enthält die Bewertung 'sehr gute Kenntnisse', was eine Wertung darstellt und nicht wörtlich im Beleg zu finden ist. Die Tatsachenbehauptungen (Kenntnisse in Python, SQL sowie Erfahrung mit AWS) sind jedoch im Beleg enthalten.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 3,
+          "status": "supported",
+          "reason": "In einer früheren Runde unverändert freigegeben.",
+          "checked_by": "code"
+        },
+        {
+          "claim_index": 4,
+          "status": "supported",
+          "reason": "Der Satz 'Mit freundlichen Grüßen, Jana Roth' entspricht der Vorgabe in der Sie-Form und enthält keine unbelegten Tatsachenbehauptungen.",
+          "checked_by": "llm"
+        }
+      ],
+      "draft_issues": []
+    },
+    {
+      "round": 3,
+      "verdicts": [
+        {
+          "claim_index": 0,
+          "status": "supported",
+          "reason": "In einer früheren Runde unverändert freigegeben.",
+          "checked_by": "code"
+        },
+        {
+          "claim_index": 1,
+          "status": "supported",
+          "reason": "Der Satz enthält zwei Tatsachen, die jeweils in den Belegen bestätigt werden. Der erste Teil 'Sie haben eine Kafka-basierte Streaming-Pipeline aufgebaut' entspricht dem Beleg [F4], und der zweite Teil 'und 40 Cron-Jobs nach Apache Airflow migriert' entspricht dem Beleg [F5]. Es gibt keine zusätzlichen oder verfälschten Informationen, Wertungen oder Floskeln im Satz. Daher ist der Satz vollständig gedeckt und regelkonform.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 2,
+          "status": "unsupported",
+          "reason": "Der Satz behauptet explizit Kenntnisse in Python und SQL sowie Erfahrung mit AWS Cloud-Plattformen. Im Beleg sind Python und SQL sowie die Verwendung von AWS (S3, Glue, Kinesis) erwähnt. Allerdings wird im Beleg nicht ausdrücklich eine Erfahrung mit 'AWS Cloud-Plattformen' als Ganzes bestätigt. Es fehlt ein expliziter Beleg für die Behauptung der Erfahrung mit AWS Cloud-Plattformen im allgemeinen Sinne.\n\n",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 3,
+          "status": "supported",
+          "reason": "Der Satz 'Wären Sie bereit für ein unverbindliches 15-minütiges Telefonat?' entspricht der Ton-Vorgabe in Sie-Form und auf Augenhöhe. Er enthält keine Tatsachenbehauptungen über den Empfänger, die nicht in den Belegen stehen.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 4,
+          "status": "supported",
+          "reason": "In einer früheren Runde unverändert freigegeben.",
+          "checked_by": "code"
+        }
+      ],
+      "draft_issues": []
+    }
+  ]
+}

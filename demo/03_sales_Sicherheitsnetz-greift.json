@@ -1,0 +1,373 @@
+{
+  "config_name": "sales",
+  "inputs": {
+    "company_url": "https://www.sipgate.de"
+  },
+  "model": "ollama:qwen2.5:14b",
+  "started_at": "2026-12-08T10:54:51.168380Z",
+  "duration_s": 165.50249366700154,
+  "sources": [
+    {
+      "id": "Q1",
+      "url": "https://www.sipgate.de",
+      "title": "sipgate: Cloud-Telefonanlage, Contact Center und AI",
+      "text": "Smarte Telefonie, \n‍die verbindet\nDie Plattform für Ihre gesamte Kommunikation. Von der Cloud-Telefonanlage über Contact Center bis zu AI Agents und Conversation Intelligence. Einzeln einsetzbar, gemeinsam stärker.\nÜber 40.000 Unternehmen vertrauen auf sipgate\nEntwickelt für bessere Kundengespräche\nGestalten Sie Ihre Kommunikation so, wie sie sein sollte: effizient, klar und ganz auf Ihre Bedürfnisse zugeschnitten.\nBusiness-Telefonie, passend für jedes Team\nFestnetz, Mobilfunk, Zusammenarbeit in Channels, Conversation Intelligence und 150 weitere Funktionen.\nAnrufabläufe einfach steuern\nIn wenigen Minuten landen Anrufende immer bei der richtigen Person.\nIntegration Ihrer Software\nAlle Call-Insights werden automatisch mit Ihrem CRM-System gesynct.\nIndividuelle Betreuung für Ihre Anforderungen\nMehrere Standorte, komplexe Systemlandschaft, internationale Teams: sipgate konfiguriert Ihre Telefonie passend zu Ihren Anforderungen. Zusammen mit einem dedizierten Account-Team, DSGVO-konformem Setup und einem Rollout ohne Unterbrechung.\nSie werden betreut von Produktexpert:innen mit Kenntnis Ihrer Systemlandschaft. Von der Erstberatung bis zum Go-Live.\nIhre Telefonie wird an bestehende CRM-Systeme und interne Tools angebunden. REST-API und Webhooks werden gemeinsam mit Ihrem IT-Team eingerichtet.\nRufnummernportierung, Routing-Konfiguration und der Start werden eng begleitet. Der laufende Betrieb wird nicht unterbrochen.\nWir entwickeln gemeinsam \nein Paket, das zu Ihren Anforderungen passt. Es orientiert sich genau an Ihren Strukturen.\nJetzt einfach\nausprobieren\nTesten Sie sipgate kostenlos und unverbindlich.\nSIP Trunking \nin HD-Qualität\n- Kompatibel mit gängigen VoIP-fähigen Anlagen\n- Sprachkanäle jederzeit flexibel skalierbar\n- Volle SIP-Konformität inkl. Opus-Codec\n- Infrastruktur und Server in Deutschland\nZuverlässig, erfahren, innovativ\nDie AI-gestützen Funktionen basieren auf 20 Jahren Erfahrung in der Business-Telefonie - und helfen Ihren Teams, schneller und gezielter zu kommunizieren.\n1 Mrd.+\nMinuten pro Jahr, die über sipgate telefoniert werden\n40,000+\nUnternehmen mit sipgate Cloud-Telefonie\nVoice AI\nDeutschlands führender Anbieter von AI-gestützter Telefonie\n20 Jahre\nsipgate ist Pionier in der VoIP-Technologie in Deutschland",
+      "truncated": false
+    },
+    {
+      "id": "Q2",
+      "url": "https://www.sipgate.de/presse",
+      "title": "sipgate Presse: Kontakt, Mitteilungen und Media-Kit",
+      "text": "Presse und Medien\nHier finden Sie Kontaktinformationen, aktuelle Pressemitteilungen, Foto- und Bildmaterial sowie einige Beispiele aus der sipgate Berichterstattung.\nIhre Ansprechpartner\nPressesprecher\n‍Firmensprecher\nMedia-Kit\nsipgate: Die Telefonie-Pioniere aus Düsseldorf\nIm Jahr 2004 als erster deutscher VoIP-Anbieter für Privatkunden von Thilo Salmon und Tim Mois gegründet, ist sipgate heute ein führender Voice-AI-Anbieter für Klein- und Mittelständler: Mit KI-gestützten Telefonielösungen ermöglicht sipgate es Unternehmen, Kundengespräche automatisiert zu erfassen, zu analysieren und so in ihre Prozesse zu integrieren, dass sie fundiertere Entscheidungen treffen können. Zum Portfolio gehören die sipgate Cloud-Telefonanlage, AI Agenten und Contact-Center-Software. Außerdem vermarktet sipgate die Mobiltelefonie-App satellite an Geschäfts- und Privatkunden. Das Unternehmen mit rund 270 Mitarbeitenden betreut über 40.000 Firmen.\nTechnologische Basis für das Angebot ist eine eigenentwickelte und selbst betriebene Plattform, die programmatische Voice-Dienste, Automatisierung und KI-Anwendungen miteinander verknüpft. Die Plattform verarbeitet jährlich eine Milliarde Gesprächsminuten und monatlich eine Million KI-gestützte Telefonate. Die Rechenzentren von sipgate befinden sich ausschließlich in Deutschland, was höchste Sicherheit und Datenhoheit garantiert und maximale Unabhängigkeit und Agilität in der Produktentwicklung sichert. Als Mobile Virtual Network Operator (MVNO) betreibt sipgate zudem eigene Kerntechnologien im Mobilfunk. Das Unternehmen zeichnet sich durch eine konsequent agile und hierarchiefreie Arbeitsweise aus, bei der autonome Teams und flexible Rollen Innovation und schnelle Produktentwicklung fördern.\nHochauflösende Logo-Dateien zum Download\nEine große Auswahl an sipgate Fotos und Produkt-Grafiken\nDie aktuellsten Pressemitteilungen\nGrafiken aus der sipgate Produktwelt\nAktuelle Stories\naus unserem Blog\nEine kleine Auswahl an aktuellen Lesestücken aus dem sipgate Blog\nDas berichtet die Presse über sipgate",
+      "truncated": false
+    },
+    {
+      "id": "Q3",
+      "url": "https://www.sipgate.de/blog",
+      "title": "Der sipgate Blog: Telefonie, Tech und Produktivität",
+      "text": "Hintergründe, Neuigkeiten und Spannendes rund um smarte Telefonie, Tech und Produktivität.\nEinen neuen User einrichten, Anrufe weiterleiten, Call Logs checken. Vieles, was bisher nur händisch möglich war, geht jetzt auch mit dem sipgate MCP\nDie Modelle laufen. Trotzdem geht die AI-Adoption schief, wenn wir sie wie ein klassisches Software-Update behandeln. \nDie Zukunft vorbereiten, anstatt nur das nächste KI-Feature rauszubringen: Das ist der klar formulierte Auftrag für R&D bei sipgate. \nEin Team, eine Produktverantwortung. Kein Flaschenhals. Das war schon 2009 die Idee bei sipgate.\nNoch vor wenigen Jahren war die Geschäftstelefonie das Stiefkind der Digitalisierung. Das hat sich gedreht, und zwar gründlich.\nJedes Telefonat im Kundenservice hinterlässt Spuren. Die meisten Unternehmen bekommen davon trotzdem nur einen Bruchteil mit.\nAlle News aus unserer Arbeitswelt gibt's immer sofort auf LinkedIn.",
+      "truncated": false
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1",
+      "statement": "sipgate bietet eine Cloud-Telefonanlage, Contact Center und AI Agents.",
+      "quote": "Die Plattform für Ihre gesamte Kommunikation. Von der Cloud-Telefonanlage über Contact Center bis zu AI Agents und Conversation Intelligence.",
+      "source_id": "Q1",
+      "source_url": "https://www.sipgate.de",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F2",
+      "statement": "Über 40.000 Unternehmen nutzen sipgate als Telefonie-Lösung.",
+      "quote": "Über 40.000 Unternehmen vertrauen auf sipgate",
+      "source_id": "Q1",
+      "source_url": "https://www.sipgate.de",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F3",
+      "statement": "Jährlich werden über eine Milliarde Gesprächsminuten über sipgate telefoniert.",
+      "quote": "1 Mrd.+\nMinuten pro Jahr, die über sipgate telefoniert werden",
+      "source_id": "Q1",
+      "source_url": "https://www.sipgate.de",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F4",
+      "statement": "sipgate ist ein führender Anbieter von AI-gestützter Telefonie in Deutschland.",
+      "quote": "Deutschlands führender Anbieter von AI-gestützter Telefonie",
+      "source_id": "Q1",
+      "source_url": "https://www.sipgate.de",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F5",
+      "statement": "Das Unternehmen hat rund 270 Mitarbeiter und betreut über 40.000 Firmen.",
+      "quote": "Das Unternehmen mit rund 270 Mitarbeitenden betreut über 40.000 Firmen",
+      "source_id": "Q2",
+      "source_url": "https://www.sipgate.de/presse",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F6",
+      "statement": "sipgate integriert seine Telefonie-Lösungen in bestehende CRM-Systeme und interne Tools.",
+      "quote": "Ihre Telefonie wird an bestehende CRM-Systeme und interne Tools angebunden",
+      "source_id": "Q1",
+      "source_url": "https://www.sipgate.de",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F7",
+      "statement": "Die Rechenzentren von sipgate befinden sich ausschließlich in Deutschland, um Datenhoheit zu gewährleisten.",
+      "quote": "Rechenzentren von sipgate befinden sich ausschließlich in Deutschland",
+      "source_id": "Q2",
+      "source_url": "https://www.sipgate.de/presse",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F8",
+      "statement": "sipgate entwickelt und betreibt eigene Kerntechnologien im Mobilfunk als Mobile Virtual Network Operator (MVNO).",
+      "quote": "zudem eigene Kerntechnologien im Mobilfunk",
+      "source_id": "Q2",
+      "source_url": "https://www.sipgate.de/presse",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "F9",
+      "statement": "sipgate hat eine agile Arbeitsweise mit autonomen Teams und flexiblen Rollen.",
+      "quote": "Das Unternehmen zeichnet sich durch eine konsequent agile und hierarchiefreie Arbeitsweise aus",
+      "source_id": "Q2",
+      "source_url": "https://www.sipgate.de/presse",
+      "origin": "research",
+      "quote_verified": true
+    },
+    {
+      "id": "S1",
+      "statement": "DataPilot bietet eine Plattform, die Daten aus CRM, ERP und Webshop in einem Dashboard zusammenführt.",
+      "quote": "DataPilot bietet eine Plattform, die Daten aus CRM, ERP und Webshop in einem Dashboard zusammenführt.",
+      "source_id": "config",
+      "source_url": "config:sales",
+      "origin": "sender",
+      "quote_verified": true
+    },
+    {
+      "id": "S2",
+      "statement": "DataPilot ist in der Regel innerhalb von zwei Wochen eingerichtet.",
+      "quote": "DataPilot ist in der Regel innerhalb von zwei Wochen eingerichtet.",
+      "source_id": "config",
+      "source_url": "config:sales",
+      "origin": "sender",
+      "quote_verified": true
+    },
+    {
+      "id": "S3",
+      "statement": "DataPilot hostet alle Daten in Rechenzentren in Deutschland.",
+      "quote": "DataPilot hostet alle Daten in Rechenzentren in Deutschland.",
+      "source_id": "config",
+      "source_url": "config:sales",
+      "origin": "sender",
+      "quote_verified": true
+    }
+  ],
+  "rejected_facts": [
+    {
+      "id": "X1",
+      "statement": "sipgate ist seit 20 Jahren in der Business-Telefonie aktiv und hat sich auf Voice AI spezialisiert.",
+      "quote": "Die AI-gestützten Funktionen basieren auf 20 Jahren Erfahrung in der Business-Telefonie",
+      "source_id": "Q1",
+      "source_url": "https://www.sipgate.de",
+      "origin": "research",
+      "quote_verified": false
+    }
+  ],
+  "drafts": [
+    {
+      "subject": "Kennenlernen zu sipgate und DataPilot",
+      "claims": [
+        {
+          "text": "Guten Tag, ich bin Alex Berger von DataPilot.",
+          "kind": "greeting",
+          "fact_ids": []
+        },
+        {
+          "text": "sipgate bietet eine umfassende Plattform für Cloud-Telefonie und AI Agents.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F1"
+          ]
+        },
+        {
+          "text": "DataPilot integriert Daten aus CRM, ERP und Webshop in einem Dashboard.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Können wir ein 20-minütiges Kennenlerngespräch vereinbaren?",
+          "kind": "call_to_action",
+          "fact_ids": []
+        },
+        {
+          "text": "Mit freundlichen Grüßen, Alex Berger",
+          "kind": "greeting",
+          "fact_ids": []
+        }
+      ],
+      "round": 1,
+      "lint": []
+    },
+    {
+      "subject": "Kennenlernen zu sipgate",
+      "claims": [
+        {
+          "text": "Guten Tag, ich bin Alex Berger von DataPilot.",
+          "kind": "greeting",
+          "fact_ids": []
+        },
+        {
+          "text": "sipgate bietet eine Plattform für Cloud-Telefonie und AI Agents.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F1"
+          ]
+        },
+        {
+          "text": "DataPilot bietet eine Plattform, die Daten aus CRM, ERP und Webshop zusammenführt.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Können wir ein 20-minütiges Kennenlerngespräch vereinbaren?",
+          "kind": "call_to_action",
+          "fact_ids": []
+        },
+        {
+          "text": "Mit freundlichen Grüßen, Alex Berger",
+          "kind": "greeting",
+          "fact_ids": []
+        }
+      ],
+      "round": 2,
+      "lint": []
+    },
+    {
+      "subject": "Kennenlernen zu sipgate",
+      "claims": [
+        {
+          "text": "Guten Tag, ich bin Alex Berger von DataPilot.",
+          "kind": "greeting",
+          "fact_ids": []
+        },
+        {
+          "text": "sipgate bietet eine Plattform für die gesamte Kommunikation, einschließlich Cloud-Telefonanlage und AI Agents.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "F1"
+          ]
+        },
+        {
+          "text": "DataPilot integriert Daten aus CRM, ERP und Webshop.",
+          "kind": "fact_based",
+          "fact_ids": [
+            "S1"
+          ]
+        },
+        {
+          "text": "Können wir ein 20-minütiges Kennenlerngespräch vereinbaren?",
+          "kind": "call_to_action",
+          "fact_ids": []
+        },
+        {
+          "text": "Mit freundlichen Grüßen, Alex Berger",
+          "kind": "greeting",
+          "fact_ids": []
+        }
+      ],
+      "round": 3,
+      "lint": []
+    }
+  ],
+  "reviews": [
+    {
+      "round": 1,
+      "verdicts": [
+        {
+          "claim_index": 0,
+          "status": "supported",
+          "reason": "Der Satz 'Guten Tag, ich bin Alex Berger von DataPilot.' entspricht der Ton-Vorgabe der Sie-Form und ist freundlich und direkt. Es gibt keine unbelegten Tatsachenbehauptungen über den Empfänger oder die Firma sipgate in diesem Satz. Der Name des Absenders und das Unternehmen, für das er arbeitet, werden korrekt vorgestellt.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 1,
+          "status": "unsupported",
+          "reason": "Der Beleg weist darauf hin, dass sipgate eine umfassende Plattform anbietet, die verschiedene Funktionen wie Cloud-Telefonie, Contact Center, AI Agents und Conversation Intelligence enthält. Allerdings steht der Begriff 'umfassend' nicht wörtlich im Beleg. Daher ist diese Verstärkung nicht supported.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 2,
+          "status": "unsupported",
+          "reason": "Der prüfende Satz behauptet, dass 'DataPilot integriert Daten aus CRM, ERP und Webshop in einem Dashboard'. Der Beleg sagt jedoch, dass DataPilot eine Plattform bietet, die diese Daten zusammenführt. Das Wort 'integriert' ist stärker als 'zusammenführt', da es impliziert, dass es einen tiefgreifenderen technischen Prozess beinhaltet. Daher ist der Satz nicht vollständig supported.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 3,
+          "status": "supported",
+          "reason": "Der Satz 'Können wir ein 20-minütiges Kennenlerngespräch vereinbaren?' ist eine direkte Bitte um ein Gespräch und passt zur Ton-Vorgabe der Sie-Form, da er freundlich und direkt formuliert ist. Er enthält keine unbelegten Tatsachenbehauptungen über den Empfänger oder die Firma sipgate.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 4,
+          "status": "supported",
+          "reason": "Der Satz 'Mit freundlichen Grüßen, Alex Berger' entspricht der Vorgabe der Sie-Form und ist eine übliche Grußformel zum Abschließen einer Nachricht. Er enthält keine Tatsachenbehauptungen über den Empfänger oder die Firma sipgate, die nicht in den Belegen stehen.",
+          "checked_by": "llm"
+        }
+      ],
+      "draft_issues": []
+    },
+    {
+      "round": 2,
+      "verdicts": [
+        {
+          "claim_index": 0,
+          "status": "supported",
+          "reason": "In einer früheren Runde unverändert freigegeben.",
+          "checked_by": "code"
+        },
+        {
+          "claim_index": 1,
+          "status": "unsupported",
+          "reason": "Der Satz 'sipgate bietet eine Plattform für Cloud-Telefonie und AI Agents.' ist im Wesentlichen durch den Beleg unterstützt, da dieser besagt: 'Die Plattform für Ihre gesamte Kommunikation. Von der Cloud-Telefonanlage über Contact Center bis zu AI Agents und Conversation Intelligence.' Allerdings wird in dem Beleg nicht explizit erwähnt, dass sipgate eine solche Plattform 'bietet'. Der Beleg spricht eher allgemeiner von einer Plattform für die Kommunikation. Daher ist der Satz nicht vollständig supported.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 2,
+          "status": "unsupported",
+          "reason": "Der prüfende Satz fehlt den Belegen im Punkt 'in einem Dashboard zusammenführt'. Der Satz besagt lediglich, dass DataPilot eine Plattform bietet, die Daten aus CRM, ERP und Webshop zusammenführt, ohne spezifizieren zu müssen, wie dies geschieht. Da der prüfende Satz diese zusätzliche Information enthält, ist er nicht vollständig supported.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 3,
+          "status": "supported",
+          "reason": "In einer früheren Runde unverändert freigegeben.",
+          "checked_by": "code"
+        },
+        {
+          "claim_index": 4,
+          "status": "supported",
+          "reason": "In einer früheren Runde unverändert freigegeben.",
+          "checked_by": "code"
+        }
+      ],
+      "draft_issues": []
+    },
+    {
+      "round": 3,
+      "verdicts": [
+        {
+          "claim_index": 0,
+          "status": "supported",
+          "reason": "In einer früheren Runde unverändert freigegeben.",
+          "checked_by": "code"
+        },
+        {
+          "claim_index": 1,
+          "status": "unsupported",
+          "reason": "Der Satz entspricht weitgehend dem Beleg, enthält aber eine zusätzliche Information ('einschließlich') die nicht wörtlich im Beleg steht. Der Beleg sagt 'von der Cloud-Telefonanlage über Contact Center bis zu AI Agents', was einen größeren Umfang als nur 'Cloud-Telefonanlage und AI Agents' impliziert, aber nicht explizit bestätigt.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 2,
+          "status": "unsupported",
+          "reason": "Der zu prüfende Satz behauptet, dass 'DataPilot integriert Daten aus CRM, ERP und Webshop'. Der Beleg besagt jedoch, dass DataPilot diese Daten 'in einem Dashboard zusammenführt', was einen Unterschied zur Behauptung darstellt. Die Integration von Daten kann in der Praxis anders umgesetzt sein als das Zusammenführen im Dashboard.",
+          "checked_by": "llm"
+        },
+        {
+          "claim_index": 3,
+          "status": "supported",
+          "reason": "In einer früheren Runde unverändert freigegeben.",
+          "checked_by": "code"
+        },
+        {
+          "claim_index": 4,
+          "status": "supported",
+          "reason": "In einer früheren Runde unverändert freigegeben.",
+          "checked_by": "code"
+        }
+      ],
+      "draft_issues": []
+    }
+  ]
+}
