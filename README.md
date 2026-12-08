@@ -49,7 +49,7 @@ forbidden:
   - "Annahmen über Wechselwillen, Privatleben, Alter, Herkunft oder Gesundheit"
 ```
 
-Eingabefelder, Absender, Ziel, Ton, Länge, Recherche-Schwerpunkte und Verbote stehen in der Konfiguration. Die Oberfläche erzeugt ihre Formulare daraus. **Ein neuer Anwendungsfall braucht eine neue YAML-Datei und keinen neuen Code.**
+Eingabefelder, Absender, Ziel, Ton, Länge, Gliederung, Recherche-Schwerpunkte, Verbote und Beispiel-Eingaben stehen in der Konfiguration. Die Oberfläche erzeugt ihre Formulare daraus. **Ein neuer Anwendungsfall braucht eine neue YAML-Datei und keinen neuen Code.**
 
 Auch der KI-Anbieter ist Konfiguration: `LLM_PROVIDER=ollama` (lokal, kostenlos) oder `anthropic` (Claude).
 
@@ -68,7 +68,8 @@ In der Seitenleiste unter **Gespeicherte Läufe** liegen drei Demo-Läufe (⭐).
 ### Kommandozeile und Tests
 
 ```bash
-.venv/bin/python scripts/run_pipeline.py recruiting --example
+.venv/bin/python scripts/run_pipeline.py recruiting --example                   # erstes Beispiel
+.venv/bin/python scripts/run_pipeline.py recruiting --example kundenservice     # data-engineer, frontend, kundenservice, schwache-passung
 .venv/bin/python scripts/run_pipeline.py sales --url https://www.sipgate.de
 .venv/bin/python tests/test_quotes.py        # Zitat-Prüfung, ohne KI
 .venv/bin/python tests/test_code_checks.py   # Zahlen- und Brücken-Prüfung, ohne KI
@@ -97,7 +98,7 @@ app.py        Streamlit-Oberfläche
 core/         Kern: Modelle, Konfiguration, LLM-Anbindung, Zitat-Prüfung, Agenten, Pipeline
 sources/      Quellen-Adapter (Website mit Cache, Text)
 configs/      Ein YAML pro Anwendungsfall
-examples/     Fiktive Eingaben
+examples/     Fiktive Eingaben (4 Recruiting-Paare aus Stelle und Profil)
 demo/         Kuratierte Läufe für die Präsentation
 scripts/      Kommandozeilen-Werkzeuge
 tests/        Tests (ohne KI) und Bewertung des Prüf-Agenten

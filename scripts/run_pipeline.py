@@ -2,6 +2,7 @@
 
 Beispiele:
     .venv/bin/python scripts/run_pipeline.py recruiting --example
+    .venv/bin/python scripts/run_pipeline.py recruiting --example frontend
     .venv/bin/python scripts/run_pipeline.py sales --url https://www.sipgate.de
 """
 
@@ -28,16 +29,17 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("config")
     parser.add_argument("--url", help="Firmen-URL (Sales)")
-    parser.add_argument("--example", action="store_true", help="Beispieldateien aus der Konfiguration nutzen")
+    parser.add_argument("--example", nargs="?", const="", metavar="NAME",
+                        help="Beispiel aus der Konfiguration (ohne NAME: das erste)")
     args = parser.parse_args()
 
     config = load_config(args.config)
     inputs: dict[str, str] = {}
+    if args.example is not None:
+        inputs.update(config.example(args.example or None).load())
     for field in config.inputs:
         if field.kind == "url" and args.url:
             inputs[field.name] = args.url
-        elif args.example and field.example_file:
-            inputs[field.name] = (ROOT / field.example_file).read_text(encoding="utf-8")
 
     print(f"Modell: {describe()}\n")
     t0 = time.time()

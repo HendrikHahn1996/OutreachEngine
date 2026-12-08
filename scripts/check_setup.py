@@ -24,10 +24,14 @@ def check_configs() -> None:
     assert {"sales", "recruiting"} <= set(names), names
     for name in names:
         cfg = load_config(name)
-        for field in cfg.inputs:
-            if field.example_file:
-                assert (ROOT / field.example_file).exists(), f"{name}: fehlt {field.example_file}"
-        print(f"  ✓ {name:<11} {len(cfg.inputs)} Eingabefeld(er), {len(cfg.sender.facts)} Absender-Fakten")
+        field_names = {f.name for f in cfg.inputs}
+        for ex in cfg.examples:
+            assert set(ex.values) == field_names, f"{name}/{ex.name}: Felder {set(ex.values)} != {field_names}"
+            for field, value in ex.values.items():
+                if value.startswith("examples/"):
+                    assert (ROOT / value).is_file(), f"{name}/{ex.name}: fehlt {value}"
+        print(f"  ✓ {name:<11} {len(cfg.inputs)} Eingabefeld(er), {len(cfg.sender.facts)} Absender-Fakten, "
+              f"{len(cfg.examples)} Beispiel(e)")
 
 
 def check_models() -> None:

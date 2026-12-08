@@ -46,7 +46,12 @@ inputs:
   - name: speaker_profile
     label: "Profil der Person (fiktiv)"
     kind: text
-    example_file: "examples/kandidatenprofil.md"
+examples:
+  - name: meetup
+    label: "Data Meetup Hamburg"
+    values:
+      event_description: "Data Meetup Hamburg, Thema im März: Datenqualität in Streaming-Pipelines. 80 Teilnehmende."
+      speaker_profile: examples/recruiting/data-engineer_profil.md
 sender:
   name: "Sam Weber"
   role: "Organisator"

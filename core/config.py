@@ -13,7 +13,8 @@ from typing import Literal
 import yaml
 from pydantic import BaseModel, Field
 
-CONFIG_DIR = Path(__file__).resolve().parent.parent / "configs"
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG_DIR = ROOT / "configs"
 
 
 class InputField(BaseModel):
@@ -23,9 +24,21 @@ class InputField(BaseModel):
     label: str
     kind: Literal["url", "text"]
     help: str = ""
-    example_file: str | None = Field(
-        default=None, description="Pfad (relativ zum Projekt) zu einer Beispieldatei für die Demo"
-    )
+
+
+class ExampleSet(BaseModel):
+    """Ein benanntes Beispiel: Werte für die Eingabefelder (Text oder Pfad zu einer Datei)."""
+
+    name: str = Field(description="Kurzname für die Kommandozeile, z. B. 'frontend'")
+    label: str = Field(description="Anzeige in der Oberfläche")
+    values: dict[str, str] = Field(description="Feldname -> Pfad (relativ zum Projekt) oder direkter Wert, z. B. eine URL")
+
+    def load(self) -> dict[str, str]:
+        out = {}
+        for field, value in self.values.items():
+            path = ROOT / value
+            out[field] = path.read_text(encoding="utf-8") if path.is_file() else value
+        return out
 
 
 class SenderFact(BaseModel):
@@ -62,6 +75,18 @@ class EngineConfig(BaseModel):
         default=[], description="Gliederung der Nachricht, Abschnitt für Abschnitt (leer = Standardaufbau)"
     )
     max_revision_rounds: int = 2
+    examples: list[ExampleSet] = Field(default=[], description="Beispiel-Eingaben für Demo und Tests")
+
+    def example(self, name: str | None = None) -> ExampleSet:
+        """Beispiel nach Name; ohne Name das erste."""
+        if not self.examples:
+            raise ValueError(f"Konfiguration '{self.name}' hat keine Beispiele.")
+        if not name:
+            return self.examples[0]
+        for ex in self.examples:
+            if ex.name == name:
+                return ex
+        raise ValueError(f"Beispiel '{name}' unbekannt (vorhanden: {', '.join(e.name for e in self.examples)})")
 
     def source_label(self, url: str) -> str:
         """Lesbare Herkunft einer Quelle, z. B. 'Stellenbeschreibung' statt 'input:job_description'."""

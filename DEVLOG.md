@@ -526,3 +526,22 @@ Gegenüber vorher: Unternehmen, Team, Aufgabe und Rahmenbedingungen sind drin, u
 - **„Passung zeigen statt behaupten“:** Eine Brücke ist eine überprüfbare Behauptung (zwei Zitate, ein gemeinsames Wort). „Passt perfekt“ ist es nicht.
 - **Datenleck zwischen Prompt und Test selbst gefunden:** Beispiele im Prompt dürfen nicht aus den Testfällen stammen, sonst misst man Auswendiglernen.
 - **Was ein kleines Modell nicht zuverlässig kann, übernimmt der Code:** Quellenanzahl einer Brücke, Zahlen, Zitate. Die Prüfungen im Code wachsen mit jedem gefundenen Fehlertyp.
+
+## Schritt 8 – Mehrere Recruiting-Beispiele und allgemeiner Absender (2026-12-08)
+
+### Was gemacht wurde
+
+- **Beispiel-Sets in der Konfiguration:** Neues Modell `ExampleSet` (`core/config.py`) mit Name, Label und Werten je Eingabefeld. Ein Wert ist entweder Text oder ein Pfad unter `examples/`. `EngineConfig.example(name)` liefert ein Set, ohne Namen das erste. Das alte Feld `example_file` am Eingabefeld ist entfallen.
+- **Vier Recruiting-Paare** unter `examples/recruiting/` (Stelle + fiktives Profil):
+  - `data-engineer` (bisheriges Beispiel, per `git mv` verschoben)
+  - `frontend` – Bank, AngularJS→React, Storybook, Barrierefreiheit
+  - `kundenservice` – Stadtwerke, Teamleitung, Ticketsystem, Bearbeitungszeit
+  - `schwache-passung` – Backend-Stelle (Java/Kubernetes) gegen ein Data-Analyst-Profil. Zeigt, dass die Engine keine Passung erfindet, wo keine belegbar ist.
+- **Absender allgemein:** Statt fest „Nordlicht Logistik“ schreibt jetzt „Jana Roth, Talent Acquisition“ für „das Unternehmen aus der Stellenbeschreibung“. Sonst hätte der Absender bei den neuen Beispielen nicht gepasst.
+- **Oberfläche:** Auswahl des Beispiels per Dropdown über dem Formular („– eigene Eingabe –“ oder ein Set). Die Feld-Keys enthalten den Beispielnamen, damit beim Wechsel die Texte neu geladen werden.
+- **Skripte:** `--example [NAME]` in `run_research.py`, `run_draft.py`, `run_pipeline.py`. `check_setup.py` prüft, dass jedes Set alle Felder füllt und die Dateien existieren.
+- README und DEMO.md (Speaker-Beispiel im neuen Format) angepasst.
+
+### Stand
+
+`check_setup.py` und die App laden alle vier Sets. Ganze Pipeline-Läufe für die neuen Beispiele stehen noch aus (der Testlauf wurde abgebrochen). Die Auswertung und mögliche Demo-Läufe folgen.

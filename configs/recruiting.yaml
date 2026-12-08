@@ -10,19 +10,41 @@ inputs:
     label: "Stellenbeschreibung"
     kind: text
     help: "Text der Stellenanzeige einfügen"
-    example_file: "examples/stellenbeschreibung.md"
   - name: candidate_profile
     label: "Kandidatenprofil (fiktiv)"
     kind: text
     help: "Lebenslauf/Profiltext einfügen – bitte keine echten Personendaten"
-    example_file: "examples/kandidatenprofil.md"
 
+# Beispiele (alle fiktiv). In der Oberfläche auswählbar, auf der Kommandozeile mit --example <name>.
+examples:
+  - name: data-engineer
+    label: "Senior Data Engineer – Logistik (gute Passung)"
+    values:
+      job_description: examples/recruiting/data-engineer_stelle.md
+      candidate_profile: examples/recruiting/data-engineer_profil.md
+  - name: frontend
+    label: "Frontend-Entwicklung React – Direktbank (gute Passung)"
+    values:
+      job_description: examples/recruiting/frontend_stelle.md
+      candidate_profile: examples/recruiting/frontend_profil.md
+  - name: kundenservice
+    label: "Teamleitung Kundenservice – Stadtwerke (nicht-technisch)"
+    values:
+      job_description: examples/recruiting/kundenservice_stelle.md
+      candidate_profile: examples/recruiting/kundenservice_profil.md
+  - name: schwache-passung
+    label: "Backend Java ↔ Data Analyst (schwache Passung)"
+    values:
+      job_description: examples/recruiting/backend_stelle.md
+      candidate_profile: examples/recruiting/backend_profil.md
+
+# Absender: schreibt für das Unternehmen aus der Stellenbeschreibung (dessen Name ist dort belegt)
 sender:
   name: "Jana Roth"
   role: "Talent Acquisition"
-  organization: "Nordlicht Logistik GmbH (fiktiv)"
+  organization: "das Unternehmen aus der Stellenbeschreibung"
   facts:
-    - statement: "Jana Roth ist im Recruiting-Team von Nordlicht Logistik für technische Rollen zuständig."
+    - statement: "Jana Roth ist im Recruiting-Team des ausschreibenden Unternehmens für die Besetzung dieser Stelle zuständig."
 
 recipient: "Die Person aus dem Kandidatenprofil"
 goal: "Interesse an einem unverbindlichen 15-minütigen Telefonat wecken."

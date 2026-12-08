@@ -154,16 +154,33 @@ STEP_CSS = """<style>
 st.title(config.label)
 st.caption(config.description)
 
+# Beispiel-Auswahl (aus der Konfiguration). Ein Wechsel füllt die Felder neu.
+example_values: dict[str, str] = {}
+example_key = "leer"
+if config.examples:
+    options = [None] + config.examples
+    chosen_example = st.selectbox(
+        "Beispiel",
+        options=options,
+        index=1,
+        format_func=lambda e: "– eigene Eingabe –" if e is None else e.label,
+        help="Fiktive Beispiele aus der Konfiguration. Die Felder lassen sich danach frei bearbeiten.",
+    )
+    if chosen_example is not None:
+        example_values = chosen_example.load()
+        example_key = chosen_example.name
+
 with st.form("inputs"):
     inputs: dict[str, str] = {}
     for field in config.inputs:
-        example = ""
-        if field.example_file and (ROOT / field.example_file).exists():
-            example = (ROOT / field.example_file).read_text(encoding="utf-8")
+        value = example_values.get(field.name, "")
+        key = f"{config.name}-{field.name}-{example_key}"  # neuer Key je Beispiel -> Feld wird neu befüllt
         if field.kind == "url":
-            inputs[field.name] = st.text_input(field.label, placeholder="https://www.beispiel.de", help=field.help)
+            inputs[field.name] = st.text_input(
+                field.label, value=value, placeholder="https://www.beispiel.de", help=field.help, key=key
+            )
         else:
-            inputs[field.name] = st.text_area(field.label, value=example, height=220, help=field.help)
+            inputs[field.name] = st.text_area(field.label, value=value, height=220, help=field.help, key=key)
     use_cache = True
     if any(f.kind == "url" for f in config.inputs):
         use_cache = not st.checkbox(
